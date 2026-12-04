@@ -42,7 +42,7 @@ Code that:
 - The workload on common tasks are reduced.
 
 
-## Our team
+## Our team {#team}
 
 ::: {.team-grid}
 
