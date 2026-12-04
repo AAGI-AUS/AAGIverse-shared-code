@@ -3,6 +3,8 @@ title: "Contribute"
 subtitle: "Help grow the AAGI shared code database with your desk-drawer code."
 ---
 
+
+
 ::: {.cta-panel}
 ::: {.cta-heading}
 Have a function you keep reusing? Others probably need it too.
@@ -16,9 +18,13 @@ Submit your desk-drawer code in a short form. We review every submission and wor
 :::
 :::
 
+## Why contribute?
+
+Most of us have a few trusted functions tucked away in personal folders that we reuse from one project to the next. Sharing them saves colleagues from rewriting the same code, gives newcomers to AAGI a head start, and helps improve the statistical rigour and consistency of our work across nodes. It's good for you too: your work gets credited and seen across the network, others can suggest improvements or report bugs, and you'll find out who else is working on similar problems.
+
 ## How to contribute to the database
 
-This is a living resource that we hope will grow and evolve with the AAGI community. We encourage everyone to contribute their desk-drawer code to help build a rich database of shared resources.  We want  a frictionless submission process that minimises barriers to contribute to the community. If you have code that you think would be useful to others, all you need to do is reach out to [our team]() and we will work with you to get your code added to the database.
+This is a living resource that we hope will grow and evolve with the AAGI community. We encourage everyone to contribute their desk-drawer code to help build a rich database of shared resources.  We want a frictionless submission process that minimises barriers to contribute to the community. If you have code that you think would be useful to others, all you need to do is reach out to our [team lead](/#team) and we will work with you to get your code added to the database.
 
 If you are familar with GitHub and licenses, you can also submit your code directly via the [submission form]({{< var submission-form >}}){target="_blank"}. We will review the submission and work with you to ensure that it is properly documented and licensed before adding it to the database.
 
@@ -56,7 +62,11 @@ If you are unsure which category applies, don’t worry, most contributions fall
 
 We talk about the attributes of desk-drawer code in our [About](index.qmd) section, but in general we are looking for code that is in regular use, solves common problems, and has been improved over successive projects. These could be functions or scripts that can be turned into functions that help with data wrangling, checking or visualising data, extracting useful components from model outputs, computing summary statistics, or formatting results.
 
+<!---
+
 We also have others projects such as [AAGI Crop Analytics Cookbook]() and the [AAGI Blog]() that are great platforms for sharing code that may not fit the criteria for desk-drawer code but is still useful to the community. If you are unsure, we encourage you to [reach out to us]() and we can discuss how to best share it with the community.
+
+--->
 
 ### What programming languages are accepted?
 
@@ -71,6 +81,11 @@ If you are able to maintain the code and keep it up-to-date, you can provide det
 ### I've made updates to someone else's code, can I share it back to the database?
 
 Yes! We encourage collaboration and sharing improvements to code. If you have made updates to someone else's code, you can share it back to the database by reaching out to us and providing details about the changes you made. We will work with you to get your updated code added to the database and ensure that proper credit is given to the original author(s) as well as yourself for the improvements.
+
+### What if I don't want to share my code or have proprietary code I can't share?
+
+Sharing your code is the most useful option for everyone. But if you're hesitant or unable to share it, you can still let others know the code exists and who to contact about it. This helps people find you and avoid duplicating work.
+
 
 ::: {.cta-closing}
 Ready to share? [Submit your code]({{< var submission-form >}}){.btn .btn-primary .cta-button target="_blank" rel="noopener"}
