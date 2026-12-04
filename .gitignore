@@ -8,6 +8,8 @@ README.html
 /.quarto/
 .DS_Store
 README_files/
+.RData
+.Rhistory
 
 
 
