@@ -326,6 +326,12 @@ body:has(#plan) main {
 
 .plot.is-tray .plot-id { fill: var(--tray); }
 
+/* A tray is 2 columns × 1 range, or 1 column × 2 ranges on phones
+   (field.js sets is-tall). Each shape has its own soil and crop. */
+.plot.is-tray .tray-tall,
+.plot.is-tray.is-tall .tray-wide { display: none; }
+.plot.is-tray.is-tall .tray-tall { display: inline; }
+
 .plot.is-buffer {
   fill: none;
   stroke: #c4cbc7;

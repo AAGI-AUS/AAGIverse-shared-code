@@ -20,6 +20,10 @@ COL_GAP <- 1
 RANGE_GAP <- 2
 BLOCK_GAP <- 10
 PLAN_PAD <- 8
+# Foundational research trays take two columns of one range, or on
+# phones (one plot per range) two ranges of one column.
+TRAY_W <- 2 * PLOT_W + COL_GAP
+TRAY_H <- 2 * PLOT_H + RANGE_GAP
 
 svg_node <- function(name, ..., .noWS = NULL) {
   tag(name, list(...), .noWS = .noWS)
@@ -217,6 +221,28 @@ plot_tag <- function(pkg) {
   name <- coalesce(pkg$name, "")
   maintainer <- coalesce(pkg$`Code maintainer`, "")
 
+  # Soil, crop and CRAN dot for a plot of width w and height h.
+  ground <- function(w, h) {
+    soil_y <- h - 0.55
+    list(
+      svg_node("line", class = "soil", x1 = 0.5, x2 = w - 0.5, y1 = soil_y, y2 = soil_y),
+      svg_node("g",
+        class = "crop",
+        crop_row(
+          status$level, plant_count(pkg$contributors), 0.6, w - 0.6, soil_y,
+          seed = plot_seed(pkg$id), scale = 0.9,
+          delay = 0.05 * (match(pkg$letter, LETTERS) - 1) + 0.02 * pkg$idx
+        )
+      ),
+      if (on_cran) {
+        svg_node("circle",
+          class = "plot-cran", cx = w - 0.95, cy = 1, r = 0.38,
+          svg_node("title", "On CRAN")
+        )
+      }
+    )
+  }
+
   search_text <- tolower(paste(
     pkg$name, pkg$`Code maintainer`, pkg$Organisation, pkg$Description,
     paste(code_kw, collapse = " "), paste(topic_kw, collapse = " "),
@@ -227,7 +253,6 @@ plot_tag <- function(pkg) {
   # Shrink long names so they always fit across the plot
   name_size <- min(1.6, (PLOT_W - 1.2) / (0.62 * max(1, nchar(name))))
   by_size <- min(0.9, (PLOT_W - 1.2) / (0.5 * max(1, nchar(maintainer))))
-  soil_y <- PLOT_H - 0.55
 
   svg_node("g",
     class = paste0("plot is-v", status$level, if (foundational) " is-tray"),
@@ -241,23 +266,20 @@ plot_tag <- function(pkg) {
     `data-res` = if (foundational) "foundational" else "applied",
 
     svg_node("title", paste0(name, " — ", maintainer, if (foundational) " (foundational research)")),
-    svg_node("rect", class = "plot-fill", width = PLOT_W, height = PLOT_H),
-    svg_node("line", class = "soil", x1 = 0.5, x2 = PLOT_W - 0.5, y1 = soil_y, y2 = soil_y),
-    svg_node("g",
-      class = "crop",
-      crop_row(
-        status$level, plant_count(pkg$contributors), 0.6, PLOT_W - 0.6, soil_y,
-        seed = plot_seed(pkg$id), scale = 0.9,
-        delay = 0.05 * (match(pkg$letter, LETTERS) - 1) + 0.02 * pkg$idx
+    if (foundational) {
+      # Both shapes are drawn; field.js picks one with the is-tall class.
+      list(
+        svg_node("rect", class = "plot-fill", width = TRAY_W, height = PLOT_H),
+        svg_node("g", class = "tray-wide", ground(TRAY_W, PLOT_H)),
+        svg_node("g", class = "tray-tall", ground(PLOT_W, TRAY_H))
       )
-    ),
-    svg_node("text", class = "plot-id", x = 0.55, y = 1.35, pkg$id),
-    if (on_cran) {
-      svg_node("circle",
-        class = "plot-cran", cx = PLOT_W - 0.95, cy = 1, r = 0.38,
-        svg_node("title", "On CRAN")
+    } else {
+      list(
+        svg_node("rect", class = "plot-fill", width = PLOT_W, height = PLOT_H),
+        ground(PLOT_W, PLOT_H)
       )
     },
+    svg_node("text", class = "plot-id", x = 0.55, y = 1.35, pkg$id),
     svg_node("text", class = "plot-name", x = 0.6, y = 3, `font-size` = round(name_size, 2), name),
     svg_node("text", class = "plot-by", x = 0.6, y = 4.15, `font-size` = round(by_size, 2), maintainer)
   )

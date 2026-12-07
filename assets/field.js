@@ -105,8 +105,16 @@
     return y + row * (PLOT_H + RANGE_GAP);
   }
 
+  // Cells a plot covers: an opened plot 2×2, a foundational research tray
+  // 2 columns × 1 range, anything else 1×1.
+  function plotSpan(plot, opened) {
+    if (plot === opened) return { w: 2, h: 2 };
+    if (plot.classList.contains('is-tray')) return { w: 2, h: 1 };
+    return { w: 1, h: 1 };
+  }
+
   // Places a block's plots on a grid of cells, first-fit in plot order.
-  // An opened plot takes 2×2 cells and the rest pack around it.
+  // Plots bigger than one cell (see plotSpan) and the rest pack around them.
   function packGrid(blockPlots, cols, opened) {
     const taken = [];
     const isFree = (r, c) => !(taken[r] && taken[r][c]);
@@ -114,18 +122,18 @@
     const placed = new Map();
 
     for (const plot of blockPlots) {
-      const span = plot === opened ? 2 : 1;
+      const span = plotSpan(plot, opened);
       for (let r = 0; !placed.has(plot); r++) {
-        for (let c = 0; c + span <= cols && !placed.has(plot); c++) {
+        for (let c = 0; c + span.w <= cols && !placed.has(plot); c++) {
           let fits = true;
-          for (let dr = 0; dr < span; dr++) {
-            for (let dc = 0; dc < span; dc++) {
+          for (let dr = 0; dr < span.h; dr++) {
+            for (let dc = 0; dc < span.w; dc++) {
               if (!isFree(r + dr, c + dc)) fits = false;
             }
           }
           if (!fits) continue;
-          for (let dr = 0; dr < span; dr++) {
-            for (let dc = 0; dc < span; dc++) take(r + dr, c + dc);
+          for (let dr = 0; dr < span.h; dr++) {
+            for (let dc = 0; dc < span.w; dc++) take(r + dr, c + dc);
           }
           placed.set(plot, { row: r, col: c, span });
         }
@@ -164,19 +172,34 @@
       class: 'axis-no', 'text-anchor': 'end', x: x - 1, y: labelY + 0.45
     }, row));
 
+    // A tray is drawn tall (1 column × 2 ranges) only when stacked.
+    for (const plot of blockPlots) {
+      plot.classList.toggle('is-tall', mode === 'stack' && plot.classList.contains('is-tray'));
+    }
+
     // Phone portrait: one plot per range. An opened plot runs the full
-    // width of the field and is about two and a half plots tall.
+    // width of the field and is about two and a half plots tall; a tray
+    // takes two ranges.
     if (mode === 'stack') {
       let nextY = y;
-      blockPlots.forEach((plot, i) => {
+      let range = 1;
+      blockPlots.forEach(plot => {
         if (plot === opened) {
           const h = PLOT_H * 2.5 + RANGE_GAP * 1.5;
-          setPlotBox(plot, { x: 0.5, y: nextY, w: PLOT_W + PAD * 2 - 1, h, row: i + 1, col: 1 });
+          setPlotBox(plot, { x: 0.5, y: nextY, w: PLOT_W + PAD * 2 - 1, h, row: range, col: 1 });
           nextY += h + RANGE_GAP;
+          range += 1;
+        } else if (plot.classList.contains('is-tray')) {
+          setPlotBox(plot, { x, y: nextY, w: PLOT_W, h: PLOT_H * 2 + RANGE_GAP, row: range, col: 1 });
+          rangeLabel(range, nextY + PLOT_H / 2);
+          rangeLabel(range + 1, nextY + PLOT_H + RANGE_GAP + PLOT_H / 2);
+          nextY += PLOT_H * 2 + RANGE_GAP * 2;
+          range += 2;
         } else {
-          setPlotBox(plot, { x, y: nextY, w: PLOT_W, h: PLOT_H, row: i + 1, col: 1 });
-          rangeLabel(i + 1, nextY + PLOT_H / 2);
+          setPlotBox(plot, { x, y: nextY, w: PLOT_W, h: PLOT_H, row: range, col: 1 });
+          rangeLabel(range, nextY + PLOT_H / 2);
           nextY += PLOT_H + RANGE_GAP;
+          range += 1;
         }
       });
       const height = nextY - RANGE_GAP - y;
@@ -186,9 +209,11 @@
       return { width: PLOT_W, height };
     }
 
-    // Grid and row layouts: cells, with the opened plot taking 2×2.
-    let cols = columnsFor(mode, blockPlots.length);
-    if (opened && blockPlots.includes(opened)) cols = Math.max(cols, 2);
+    // Grid and row layouts: cells, with the opened plot taking 2×2 and
+    // trays 2×1. Size the block by cells used, not plots.
+    const trays = blockPlots.filter(p => p.classList.contains('is-tray')).length;
+    let cols = columnsFor(mode, blockPlots.length + trays);
+    if (trays || (opened && blockPlots.includes(opened))) cols = Math.max(cols, 2);
     const { placed, rows, free } = packGrid(blockPlots, cols, opened);
     const width = cols * PLOT_W + (cols - 1) * COL_GAP;
     const height = rows * PLOT_H + (rows - 1) * RANGE_GAP;
@@ -197,8 +222,8 @@
       setPlotBox(plot, {
         x: cellX(x, cell.col),
         y: cellY(y, cell.row),
-        w: cell.span * PLOT_W + (cell.span - 1) * COL_GAP,
-        h: cell.span * PLOT_H + (cell.span - 1) * RANGE_GAP,
+        w: cell.span.w * PLOT_W + (cell.span.w - 1) * COL_GAP,
+        h: cell.span.h * PLOT_H + (cell.span.h - 1) * RANGE_GAP,
         row: cell.row + 1,
         col: cell.col + 1
       });
