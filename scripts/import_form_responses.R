@@ -173,6 +173,15 @@ incoming <- as_tibble(lapply(seq_len(nrow(questions)), function(i) {
 }), .name_repair = "minimal")
 names(incoming) <- questions$column
 
+# The form has no separate research-type question: "Foundational Research"
+# and "Applied Research" are answers to the research field question. Copy
+# them into Research type, which the trial plan uses to draw nursery trays.
+incoming$`Research type` <- case_when(
+    grepl("foundational", incoming$Field, ignore.case = TRUE) ~ "Foundational research",
+    grepl("applied", incoming$Field, ignore.case = TRUE) ~ "Applied research",
+    .default = NA_character_
+)
+
 # ---- Skip what can't or needn't be imported ------------------------------------
 
 entries <- read_csv(ENTRIES_CSV, col_types = cols(.default = "c"), na = c("", "NA"))

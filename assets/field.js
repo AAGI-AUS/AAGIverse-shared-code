@@ -706,14 +706,15 @@
   const showButton = document.getElementById('pl-show');
   const activeList = document.getElementById('pl-active');
 
-  const selectedFilters = { kw: new Set(), status: new Set(), cran: new Set() };
+  const selectedFilters = { kw: new Set(), status: new Set(), cran: new Set(), res: new Set() };
 
   // What each plot can be filtered on, read once from its data attributes
   const plotInfo = new Map(plots.map(plot => [plot, {
     search: plot.dataset.search,
     kw: (plot.dataset.keywords || '').split('|').filter(Boolean),
     status: [plot.dataset.status],
-    cran: plot.dataset.cran === '1' ? ['1'] : []
+    cran: plot.dataset.cran === '1' ? ['1'] : [],
+    res: [plot.dataset.res]
   }]));
 
   function plural(n, word) {
@@ -812,11 +813,12 @@
   // which Quarto's site search uses and strips.
   function updateUrl(term) {
     const url = new URL(window.location.href);
-    ['search', 'k', 'status', 'cran'].forEach(key => url.searchParams.delete(key));
+    ['search', 'k', 'status', 'cran', 'res'].forEach(key => url.searchParams.delete(key));
     if (term) url.searchParams.set('search', term);
     if (selectedFilters.kw.size) url.searchParams.set('k', Array.from(selectedFilters.kw).join(','));
     if (selectedFilters.status.size) url.searchParams.set('status', Array.from(selectedFilters.status).join(','));
     if (selectedFilters.cran.size) url.searchParams.set('cran', '1');
+    if (selectedFilters.res.size) url.searchParams.set('res', Array.from(selectedFilters.res).join(','));
     window.history.replaceState(null, '', url);
   }
 
@@ -904,7 +906,7 @@
     const params = new URLSearchParams(window.location.search);
     searchBox.value = params.get('search') || params.get('q') || '';
 
-    const wanted = { kw: params.get('k'), status: params.get('status'), cran: params.get('cran') };
+    const wanted = { kw: params.get('k'), status: params.get('status'), cran: params.get('cran'), res: params.get('res') };
     for (const chip of chips) {
       const keys = (wanted[chip.dataset.group] || '').toLowerCase().split(',').map(s => s.trim());
       if (keys.includes(chip.dataset.key)) setChip(chip, true);

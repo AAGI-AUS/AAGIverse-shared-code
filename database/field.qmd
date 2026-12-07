@@ -50,6 +50,7 @@ for (col in setdiff(metric_cols, names(df))) {
   df[[col]] <- NA
 }
 df$last_commit_date <- as.Date(df$last_commit_date)
+if (!"Research type" %in% names(df)) df$`Research type` <- NA_character_
 
 plots <- assign_plots(df)
 keywords <- sort(unique(unlist(lapply(plots$`Code keywords`, split_tags))))
@@ -103,7 +104,8 @@ header <- tags$header(
       class = "fp-body",
       facet("f-kw", "Keyword", keyword_chips(keywords)),
       facet("f-st", "Status", status_chips()),
-      facet("f-av", "Availability", cran_chip())
+      facet("f-av", "Availability", cran_chip()),
+      facet("f-res", "Research", research_chip())
     ),
     div(
       class = "fp-foot",
@@ -118,6 +120,7 @@ field <- svg_node("svg",
   `aria-label` = "Trial plan of shared packages",
   `data-pw` = PLOT_W, `data-ph` = PLOT_H, `data-cg` = COL_GAP,
   `data-rg` = RANGE_GAP, `data-bg` = BLOCK_GAP, `data-pad` = PLAN_PAD,
+  tray_pattern(),
   svg_node("g",
     id = "world",
     svg_node("rect", class = "ground", x = 0, y = 0, width = 1, height = 1),

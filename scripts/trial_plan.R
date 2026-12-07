@@ -3,7 +3,8 @@
 # Each package is drawn as a plot in a field trial. Blocks are
 # organisations. The crop in a plot shows how recently the package was
 # worked on (growth stage) and how many people contribute (one plant per
-# contributor).
+# contributor). Foundational research entries are drawn as nursery trays
+# (a seed-tray grid) instead of open field plots.
 #
 # Everything here is drawn at the origin. assets/field.js works out where
 # plots go for the current screen size.
@@ -75,6 +76,23 @@ time_ago <- function(days) {
   if (days < 60) return(sprintf("%d days ago", days))
   if (days < 700) return(sprintf("%d months ago", round(days / 30.4)))
   sprintf("%d years ago", round(days / 365))
+}
+
+# Foundational research entries are drawn as nursery trays rather than
+# field plots. Anything else (including a blank answer) counts as applied.
+is_foundational <- function(research_type) {
+  !is.na(research_type) & grepl("foundation", research_type, ignore.case = TRUE)
+}
+
+# Shared by every tray plot's fill: a faint grid of seed-tray cells.
+tray_pattern <- function() {
+  svg_node("defs",
+    svg_node("pattern",
+      id = "tray", patternUnits = "userSpaceOnUse", width = 1.4, height = 1.4,
+      svg_node("rect", class = "tray-bg", width = 1.4, height = 1.4),
+      svg_node("path", class = "tray-cell", d = "M1.4 0 V1.4 H0")
+    )
+  )
 }
 
 # Level 3 (active) to 0 (dormant), from the date of the last commit.
@@ -195,13 +213,15 @@ plot_tag <- function(pkg) {
   code_kw <- split_tags(pkg$`Code keywords`)
   topic_kw <- split_tags(pkg$`Topic keywords`)
   on_cran <- !is.na(pkg$cran_package)
+  foundational <- is_foundational(pkg$`Research type`)
   name <- coalesce(pkg$name, "")
   maintainer <- coalesce(pkg$`Code maintainer`, "")
 
   search_text <- tolower(paste(
     pkg$name, pkg$`Code maintainer`, pkg$Organisation, pkg$Description,
     paste(code_kw, collapse = " "), paste(topic_kw, collapse = " "),
-    pkg$Language, pkg$License, pkg$`Code type`
+    pkg$Language, pkg$License, pkg$`Code type`,
+    if (foundational) "foundational research"
   ))
 
   # Shrink long names so they always fit across the plot
@@ -210,7 +230,7 @@ plot_tag <- function(pkg) {
   soil_y <- PLOT_H - 0.55
 
   svg_node("g",
-    class = paste0("plot is-v", status$level),
+    class = paste0("plot is-v", status$level, if (foundational) " is-tray"),
     tabindex = "0",
     role = "button",
     `data-id` = pkg$id,
@@ -218,8 +238,9 @@ plot_tag <- function(pkg) {
     `data-keywords` = tolower(paste(code_kw, collapse = "|")),
     `data-status` = tolower(status$label),
     `data-cran` = as.integer(on_cran),
+    `data-res` = if (foundational) "foundational" else "applied",
 
-    svg_node("title", paste(name, "—", maintainer)),
+    svg_node("title", paste0(name, " — ", maintainer, if (foundational) " (foundational research)")),
     svg_node("rect", class = "plot-fill", width = PLOT_W, height = PLOT_H),
     svg_node("line", class = "soil", x1 = 0.5, x2 = PLOT_W - 0.5, y1 = soil_y, y2 = soil_y),
     svg_node("g",
@@ -288,6 +309,9 @@ entry_template <- function(pkg) {
       crop_row(status$level, plant_count(pkg$contributors), 1.2, 24.8, 3.9, seed = plot_seed(pkg$id))
     ),
     p(class = "e-kicker", sprintf("Plot %s · Block %s · ", pkg$id, pkg$letter), span(class = "e-pos")),
+    if (is_foundational(pkg$`Research type`)) {
+      p(class = "e-research", tags$i(class = "sw is-tray", `aria-hidden` = "true"), "Foundational research")
+    },
     h2(
       class = "e-name",
       if (!is.na(repo) && nzchar(repo)) a(href = repo, target = "_blank", rel = "noopener", name) else name
@@ -356,6 +380,11 @@ cran_chip <- function() {
   filter_chip("cran", "1", "On CRAN", tags$i(class = "chip-dot", `aria-hidden` = "true"))
 }
 
+research_chip <- function() {
+  filter_chip("res", "foundational", "Foundational research",
+              tags$i(class = "sw is-tray", `aria-hidden` = "true"))
+}
+
 facet <- function(id, label, chips) {
   tags$section(
     class = "facet", role = "group", `aria-labelledby` = id,
@@ -376,6 +405,7 @@ key_items <- function() {
     stages,
     span(tags$i(class = "sw is-buffer"), "Buffer"),
     span(tags$i(class = "sw is-cran"), "On CRAN"),
+    span(tags$i(class = "sw is-tray"), "Foundational research"),
     span(class = "legend-note", "One plant per contributor")
   )
 }
