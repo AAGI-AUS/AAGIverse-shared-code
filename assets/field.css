@@ -46,6 +46,11 @@ body:has(#plan) main {
   --c0: #bcae92;
   --soil: #ddd3c1;
 
+  /* foundational research: nursery tray */
+  --tray: #5a6f8c;
+  --tray-bg: #f5f7fa;
+  --tray-cell: #dfe5ed;
+
   --body: "Source Sans 3", sans-serif;
   --head: "Poppins", sans-serif;
 
@@ -164,6 +169,10 @@ body:has(#plan) main {
 
 .facet-chip[aria-pressed="true"] .chip-dot {
   background: #fff;
+}
+
+.facet-chip[aria-pressed="true"] .sw.is-tray {
+  border-color: #fff;
 }
 
 /* Active filters float over the top of the map, so turning them on and
@@ -298,6 +307,30 @@ body:has(#plan) main {
 .plot.is-v2 .plot-fill { fill: var(--v2); }
 .plot.is-v1 .plot-fill { fill: var(--v1); }
 .plot.is-v0 .plot-fill { fill: var(--v0); }
+
+/* Foundational research: a seed tray with a slate rim instead of an open
+   field plot. Comes before the hover/selected rules so those still win. */
+.plot.is-tray .plot-fill {
+  fill: url(#tray);
+  stroke: var(--tray);
+  stroke-width: 0.16;
+}
+
+.tray-bg { fill: var(--tray-bg); }
+
+.tray-cell {
+  fill: none;
+  stroke: var(--tray-cell);
+  stroke-width: 0.06;
+}
+
+.plot.is-tray .plot-id { fill: var(--tray); }
+
+/* A tray is 2 columns × 1 range, or 1 column × 2 ranges on phones
+   (field.js sets is-tall). Each shape has its own soil and crop. */
+.plot.is-tray .tray-tall,
+.plot.is-tray.is-tall .tray-wide { display: none; }
+.plot.is-tray.is-tall .tray-tall { display: inline; }
 
 .plot.is-buffer {
   fill: none;
@@ -517,6 +550,15 @@ body:has(#plan) main {
   background: var(--green);
 }
 
+.sw.is-tray {
+  border: 1.5px solid var(--tray);
+  background-color: var(--tray-bg);
+  background-image:
+    linear-gradient(var(--tray-cell) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tray-cell) 1px, transparent 1px);
+  background-size: 0.25rem 0.25rem;
+}
+
 .zoom {
   position: absolute;
   right: 2rem;
@@ -654,6 +696,16 @@ body:has(#plan) main {
   font: 0.72rem var(--body);
   letter-spacing: 0.04em;
   color: var(--muted);
+}
+
+.e-research {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tray);
 }
 
 .e-name {

@@ -150,8 +150,8 @@ active the package is.
 <div class="plan-title">
 <h1>Trial plan</h1>
 <p role="status">
-<strong id="n-match">12</strong>
- of 12 plots · 3 blocks · 06 Dec 2026
+<strong id="n-match">13</strong>
+ of 13 plots · 4 blocks · 07 Dec 2026
 </p>
 </div>
 <div class="plan-tools">
@@ -177,6 +177,10 @@ active the package is.
 <div class="facet-chips">
 <button type="button" class="chip facet-chip" data-group="kw" data-key="data analysis" aria-pressed="false">
 <span class="chip-label">Data analysis</span>
+<span class="chip-n" aria-hidden="true"></span>
+</button>
+<button type="button" class="chip facet-chip" data-group="kw" data-key="data analysis" aria-pressed="false">
+<span class="chip-label">Data Analysis</span>
 <span class="chip-n" aria-hidden="true"></span>
 </button>
 <button type="button" class="chip facet-chip" data-group="kw" data-key="data cleaning" aria-pressed="false">
@@ -207,12 +211,20 @@ active the package is.
 <span class="chip-label">Data visualisation</span>
 <span class="chip-n" aria-hidden="true"></span>
 </button>
+<button type="button" class="chip facet-chip" data-group="kw" data-key="data visualisation" aria-pressed="false">
+<span class="chip-label">Data Visualisation</span>
+<span class="chip-n" aria-hidden="true"></span>
+</button>
 <button type="button" class="chip facet-chip" data-group="kw" data-key="design of experiments" aria-pressed="false">
 <span class="chip-label">Design of experiments</span>
 <span class="chip-n" aria-hidden="true"></span>
 </button>
 <button type="button" class="chip facet-chip" data-group="kw" data-key="model diagnostics" aria-pressed="false">
 <span class="chip-label">Model diagnostics</span>
+<span class="chip-n" aria-hidden="true"></span>
+</button>
+<button type="button" class="chip facet-chip" data-group="kw" data-key="model diagnostics" aria-pressed="false">
+<span class="chip-label">Model Diagnostics</span>
 <span class="chip-n" aria-hidden="true"></span>
 </button>
 <button type="button" class="chip facet-chip" data-group="kw" data-key="model post-processing" aria-pressed="false">
@@ -264,6 +276,16 @@ active the package is.
 </button>
 </div>
 </section>
+<section class="facet" role="group" aria-labelledby="f-res">
+<h3 class="facet-label" id="f-res">Research</h3>
+<div class="facet-chips">
+<button type="button" class="chip facet-chip" data-group="res" data-key="foundational" aria-pressed="false">
+<i class="sw is-tray" aria-hidden="true"></i>
+<span class="chip-label">Foundational research</span>
+<span class="chip-n" aria-hidden="true"></span>
+</button>
+</div>
+</section>
 </div>
 <div class="fp-foot">
 <button type="button" class="chip chip-clear" id="pl-clear" hidden="">Clear all</button>
@@ -274,12 +296,18 @@ active the package is.
 <div class="plan-stage">
 <div class="plan-active" id="pl-active" aria-label="Active filters" hidden=""></div>
 <svg class="plan-svg" id="plan-svg" xmlns="http://www.w3.org/2000/svg" aria-label="Trial plan of shared packages" data-pw="14" data-ph="8.5" data-cg="1" data-rg="2" data-bg="10" data-pad="8">
+<defs>
+<pattern id="tray" patternunits="userSpaceOnUse" width="1.4" height="1.4">
+<rect class="tray-bg" width="1.4" height="1.4"></rect>
+<path class="tray-cell" d="M1.4 0 V1.4 H0"></path>
+</pattern>
+</defs>
 <g id="world">
 <rect class="ground" x="0" y="0" width="1" height="1"></rect>
 <g class="block" data-letter="A">
 <text class="block-cap" data-name="Adelaide University"><tspan class="block-letter">Block A</tspan></text>
 <g class="block-extras"></g>
-<g class="plot is-v3" tabindex="0" role="button" data-id="A01" data-search="biometryassist sam rogers adelaide university the goal of biometryassist is to provide functions to aid in the design and analysis of agronomic-style experiments through easy access to documentation and helper functions, especially while teaching these concepts. data analysis data visualisation model diagnostics experimental design multi-environment trials r mit package/module/library" data-keywords="data analysis|data visualisation|model diagnostics" data-status="active" data-cran="1">
+<g class="plot is-v3" tabindex="0" role="button" data-id="A01" data-search="biometryassist sam rogers adelaide university the goal of biometryassist is to provide functions to aid in the design and analysis of agronomic-style experiments through easy access to documentation and helper functions, especially while teaching these concepts. data analysis data visualisation model diagnostics experimental design multi-environment trials r mit package/module/library " data-keywords="data analysis|data visualisation|model diagnostics" data-status="active" data-cran="1" data-res="applied">
 <title>biometryassist — Sam Rogers</title>
 <rect class="plot-fill" width="14" height="8.5"></rect>
 <line class="soil" x1="0.5" x2="13.5" y1="7.95" y2="7.95"></line>
@@ -334,14 +362,14 @@ active the package is.
 </g>
 </g>
 </g>
-<text class="plot-id" x="0.55" y="1.35">A01</text>
 <circle class="plot-cran" cx="13.05" cy="1" r="0.38">
 <title>On CRAN</title>
 </circle>
+<text class="plot-id" x="0.55" y="1.35">A01</text>
 <text class="plot-name" x="0.6" y="3" font-size="1.47">biometryassist</text>
 <text class="plot-by" x="0.6" y="4.15" font-size="0.9">Sam Rogers</text>
 </g>
-<g class="plot is-v3" tabindex="0" role="button" data-id="A02" data-search="nert max moldovan adelaide university nert is an r package that gives an analyst direct access to gridded environmental data from australia's terrestrial ecosystem research network (tern): soil moisture, actual evapotranspiration, soil properties and classification, soil biodiversity, canopy height and vegetation phenology. each dataset has its own reader function, and a batch function, collect_tern_data(), takes many locations and dates and returns the extracted values as a single data.table, ready for analysis. the data located on tern's server as cloud-optimised geotiffs and virtual rasters. nert reads them through gdal's /vsicurl driver, so http range requests fetch only the tiles a query needs and never the whole file. each dataset has its own reader function, and all of them share one dispatcher that builds the url, checks dates and parameters, authenticates with a tern api key and returns a terra::spatraster. retries use gdal's own http retry settings. the package is mit-licensed and has about 950 unit tests, with ci on linux, macos and windows across three r versions. it is currently in ropensci software peer review. data processing data visualisation data collection experimental design multi-environment trials environmental data collection r mit package/module/library" data-keywords="data processing|data visualisation|data collection" data-status="active" data-cran="0">
+<g class="plot is-v3" tabindex="0" role="button" data-id="A02" data-search="nert max moldovan adelaide university nert is an r package that gives an analyst direct access to gridded environmental data from australia's terrestrial ecosystem research network (tern): soil moisture, actual evapotranspiration, soil properties and classification, soil biodiversity, canopy height and vegetation phenology. each dataset has its own reader function, and a batch function, collect_tern_data(), takes many locations and dates and returns the extracted values as a single data.table, ready for analysis. the data located on tern's server as cloud-optimised geotiffs and virtual rasters. nert reads them through gdal's /vsicurl driver, so http range requests fetch only the tiles a query needs and never the whole file. each dataset has its own reader function, and all of them share one dispatcher that builds the url, checks dates and parameters, authenticates with a tern api key and returns a terra::spatraster. retries use gdal's own http retry settings. the package is mit-licensed and has about 950 unit tests, with ci on linux, macos and windows across three r versions. it is currently in ropensci software peer review. data processing data visualisation data collection experimental design multi-environment trials environmental data collection r mit package/module/library " data-keywords="data processing|data visualisation|data collection" data-status="active" data-cran="0" data-res="applied">
 <title>nert — Max Moldovan</title>
 <rect class="plot-fill" width="14" height="8.5"></rect>
 <line class="soil" x1="0.5" x2="13.5" y1="7.95" y2="7.95"></line>
@@ -407,7 +435,7 @@ active the package is.
 <text class="plot-name" x="0.6" y="3" font-size="1.6">nert</text>
 <text class="plot-by" x="0.6" y="4.15" font-size="0.9">Max Moldovan</text>
 </g>
-<g class="plot is-v3" tabindex="0" role="button" data-id="A03" data-search="speed sam rogers adelaide university the speed package optimises spatial experimental designs by rearranging treatments to improve statistical efficiency while maintaining statistical validity. it uses simulated annealing to: minimise treatment adjacency (reducing neighbour effects) maintain spatial balance across rows and columns respect blocking constraints if specified provide visualisation tools for design evaluation data visualisation design of experiments experimental design r mit package/module/library" data-keywords="data visualisation|design of experiments" data-status="active" data-cran="0">
+<g class="plot is-v3" tabindex="0" role="button" data-id="A03" data-search="speed sam rogers adelaide university the speed package optimises spatial experimental designs by rearranging treatments to improve statistical efficiency while maintaining statistical validity. it uses simulated annealing to: minimise treatment adjacency (reducing neighbour effects) maintain spatial balance across rows and columns respect blocking constraints if specified provide visualisation tools for design evaluation data visualisation design of experiments experimental design r mit package/module/library " data-keywords="data visualisation|design of experiments" data-status="active" data-cran="0" data-res="applied">
 <title>speed — Sam Rogers</title>
 <rect class="plot-fill" width="14" height="8.5"></rect>
 <line class="soil" x1="0.5" x2="13.5" y1="7.95" y2="7.95"></line>
@@ -452,7 +480,7 @@ active the package is.
 <text class="plot-name" x="0.6" y="3" font-size="1.6">speed</text>
 <text class="plot-by" x="0.6" y="4.15" font-size="0.9">Sam Rogers</text>
 </g>
-<g class="plot is-v3" tabindex="0" role="button" data-id="A04" data-search="wgaim julian taylor adelaide university wgaim (whole genome analysis using integrated modelling) is a unified whole-genome analysis toolkit for plant breeding populations, built entirely around the asreml-r linear mixed modelling engine. it capable of readying genetic marker data for analysis as well as conducting univariate and multi-xx qtl, gwas and genomic prediction analyses. additional to the genomic analyses, it has a suite of visualisations to help intepret the results of the analyses. data analysis data visualisation multivariate multi-environment quantitative trait loci genome wide association analysis genomic prediction line seelction gene-trait analyses r gpl-3 package/module/library" data-keywords="data analysis|data visualisation" data-status="active" data-cran="0">
+<g class="plot is-v3" tabindex="0" role="button" data-id="A04" data-search="wgaim julian taylor adelaide university wgaim (whole genome analysis using integrated modelling) is a unified whole-genome analysis toolkit for plant breeding populations, built entirely around the asreml-r linear mixed modelling engine. it capable of readying genetic marker data for analysis as well as conducting univariate and multi-xx qtl, gwas and genomic prediction analyses. additional to the genomic analyses, it has a suite of visualisations to help intepret the results of the analyses. data analysis data visualisation multivariate multi-environment quantitative trait loci genome wide association analysis genomic prediction line seelction gene-trait analyses r gpl-3 package/module/library " data-keywords="data analysis|data visualisation" data-status="active" data-cran="0" data-res="applied">
 <title>wgAim — Julian Taylor</title>
 <rect class="plot-fill" width="14" height="8.5"></rect>
 <line class="soil" x1="0.5" x2="13.5" y1="7.95" y2="7.95"></line>
@@ -476,7 +504,7 @@ active the package is.
 <text class="plot-name" x="0.6" y="3" font-size="1.6">wgAim</text>
 <text class="plot-by" x="0.6" y="4.15" font-size="0.9">Julian Taylor</text>
 </g>
-<g class="plot is-v3" tabindex="0" role="button" data-id="A05" data-search="biomaid julian taylor adelaide university the biomaid package has been specifically built to provide biometricians with flexible functions for interpreting and further modelling of fixed and random effects from complex linear mixed models fitted with software such as asreml-r v4. there are tools for summarising and interpreting effects from factor analytic models, conducting bespoke multiple comparisons, conducting random and fixed regressions of correlated effects, calculating accuracy and generalised heritability, simulating multi-environment multi-treatment data and padding out data from irregular trial layouts. see the github repository for more information. data analysis data validation data visualisation model post-processing multi-environment trials multiple comparisons accuracy simulation random regression factor analytic models fast iclass wald tests r mit package/module/library" data-keywords="data analysis|data validation|data visualisation|model post-processing" data-status="active" data-cran="0">
+<g class="plot is-v3" tabindex="0" role="button" data-id="A05" data-search="biomaid julian taylor adelaide university the biomaid package has been specifically built to provide biometricians with flexible functions for interpreting and further modelling of fixed and random effects from complex linear mixed models fitted with software such as asreml-r v4. there are tools for summarising and interpreting effects from factor analytic models, conducting bespoke multiple comparisons, conducting random and fixed regressions of correlated effects, calculating accuracy and generalised heritability, simulating multi-environment multi-treatment data and padding out data from irregular trial layouts. see the github repository for more information. data analysis data validation data visualisation model post-processing multi-environment trials multiple comparisons accuracy simulation random regression factor analytic models fast iclass wald tests r mit package/module/library " data-keywords="data analysis|data validation|data visualisation|model post-processing" data-status="active" data-cran="0" data-res="applied">
 <title>biomAid — Julian Taylor</title>
 <rect class="plot-fill" width="14" height="8.5"></rect>
 <line class="soil" x1="0.5" x2="13.5" y1="7.95" y2="7.95"></line>
@@ -504,7 +532,7 @@ active the package is.
 <g class="block" data-letter="B">
 <text class="block-cap" data-name="Curtin University"><tspan class="block-letter">Block B</tspan></text>
 <g class="block-extras"></g>
-<g class="plot is-v3" tabindex="0" role="button" data-id="B01" data-search="fifo adam sparks curtin university extracts point data for a given gps coordinate that includes soil data, weather data and grdc agro-ecological zone information at that point in australia. data extraction multi-environment trials r mit package/module/library" data-keywords="data extraction" data-status="active" data-cran="0">
+<g class="plot is-v3" tabindex="0" role="button" data-id="B01" data-search="fifo adam sparks curtin university extracts point data for a given gps coordinate that includes soil data, weather data and grdc agro-ecological zone information at that point in australia. data extraction multi-environment trials r mit package/module/library " data-keywords="data extraction" data-status="active" data-cran="0" data-res="applied">
 <title>fifo — Adam Sparks</title>
 <rect class="plot-fill" width="14" height="8.5"></rect>
 <line class="soil" x1="0.5" x2="13.5" y1="7.95" y2="7.95"></line>
@@ -521,7 +549,7 @@ active the package is.
 <text class="plot-name" x="0.6" y="3" font-size="1.6">fifo</text>
 <text class="plot-by" x="0.6" y="4.15" font-size="0.9">Adam Sparks</text>
 </g>
-<g class="plot is-v3" tabindex="0" role="button" data-id="B02" data-search="misc.debris adam sparks curtin university possibly my truest &quot;desk-drawer&quot; code example, a catch-all of useful functions, create climographs using {ggplot2}, calculate the mode in r, get a list of weather station data from silo, ensure lon-lat values are in oz, and a few others. data cleaning data validation data visualisation  r mit package/module/library" data-keywords="data cleaning|data validation|data visualisation" data-status="active" data-cran="0">
+<g class="plot is-v3" tabindex="0" role="button" data-id="B02" data-search="misc.debris adam sparks curtin university possibly my truest &quot;desk-drawer&quot; code example, a catch-all of useful functions, create climographs using {ggplot2}, calculate the mode in r, get a list of weather station data from silo, ensure lon-lat values are in oz, and a few others. data cleaning data validation data visualisation  r mit package/module/library " data-keywords="data cleaning|data validation|data visualisation" data-status="active" data-cran="0" data-res="applied">
 <title>misc.debris — Adam Sparks</title>
 <rect class="plot-fill" width="14" height="8.5"></rect>
 <line class="soil" x1="0.5" x2="13.5" y1="7.95" y2="7.95"></line>
@@ -538,7 +566,7 @@ active the package is.
 <text class="plot-name" x="0.6" y="3" font-size="1.6">misc.debris</text>
 <text class="plot-by" x="0.6" y="4.15" font-size="0.9">Adam Sparks</text>
 </g>
-<g class="plot is-v3" tabindex="0" role="button" data-id="B03" data-search="scshardsplitref irina kuznetsova curtin university scshardsplitref designed for researchers working with multiome single-cell data from species that require building a custom reference genome, particularly when one or more chromosomes/contigs in the reference fasta exceed the cell ranger arc limit of 536.8mb (2^29 bases). scshardsplitref enables splitting of long chromosomes/contigs generating shorter fragments that are compatible with cell ranger arc requirements. data processing single-cell built reference genome multiome atac + gene expression sequencing data r gpl-3 package/module/library" data-keywords="data processing" data-status="active" data-cran="1">
+<g class="plot is-v3" tabindex="0" role="button" data-id="B03" data-search="scshardsplitref irina kuznetsova curtin university scshardsplitref designed for researchers working with multiome single-cell data from species that require building a custom reference genome, particularly when one or more chromosomes/contigs in the reference fasta exceed the cell ranger arc limit of 536.8mb (2^29 bases). scshardsplitref enables splitting of long chromosomes/contigs generating shorter fragments that are compatible with cell ranger arc requirements. data processing single-cell built reference genome multiome atac + gene expression sequencing data r gpl-3 package/module/library " data-keywords="data processing" data-status="active" data-cran="1" data-res="applied">
 <title>scShardSplitRef — Irina Kuznetsova</title>
 <rect class="plot-fill" width="14" height="8.5"></rect>
 <line class="soil" x1="0.5" x2="13.5" y1="7.95" y2="7.95"></line>
@@ -565,14 +593,14 @@ active the package is.
 </g>
 </g>
 </g>
-<text class="plot-id" x="0.55" y="1.35">B03</text>
 <circle class="plot-cran" cx="13.05" cy="1" r="0.38">
 <title>On CRAN</title>
 </circle>
+<text class="plot-id" x="0.55" y="1.35">B03</text>
 <text class="plot-name" x="0.6" y="3" font-size="1.38">scShardSplitRef</text>
 <text class="plot-by" x="0.6" y="4.15" font-size="0.9">Irina Kuznetsova</text>
 </g>
-<g class="plot is-v2" tabindex="0" role="button" data-id="B04" data-search="cbadasreml kai bagley curtin university a collection of helper functions for small-plot trial analysis using asreml-r data analysis model diagnostics data analysis asreml small plot trial r gpl-3 r package" data-keywords="data analysis|model diagnostics" data-status="maintained" data-cran="0">
+<g class="plot is-v2" tabindex="0" role="button" data-id="B04" data-search="cbadasreml kai bagley curtin university a collection of helper functions for small-plot trial analysis using asreml-r data analysis model diagnostics data analysis asreml small plot trial r gpl-3 r package " data-keywords="data analysis|model diagnostics" data-status="maintained" data-cran="0" data-res="applied">
 <title>CBADASReml — Kai Bagley</title>
 <rect class="plot-fill" width="14" height="8.5"></rect>
 <line class="soil" x1="0.5" x2="13.5" y1="7.95" y2="7.95"></line>
@@ -614,7 +642,7 @@ active the package is.
 <g class="block" data-letter="C">
 <text class="block-cap" data-name="Australian National University"><tspan class="block-letter">Block C</tspan></text>
 <g class="block-extras"></g>
-<g class="plot is-v3" tabindex="0" role="button" data-id="C01" data-search="torch-openreml patrick li australian national university `torch-openreml` is a pytorch-based framework for fitting flexible linear mixed-effects models using ai-reml optimisation. it represents covariance structures as differentiable computation graphs, allowing users to combine standard covariance components with custom, parameterised structures. the framework uses automatic differentiation and numerical optimisation to estimate variance and covariance parameters, with computations supported on cpus and compatible hardware accelerators through pytorch. it is designed for applications such as multi-environment trials, genotype-by-environment interaction, spatial modelling, and genomic prediction, while also providing a flexible framework for incorporating machine-learning-based covariance structures. data analysis linear mixed models numerical optimisation python gpl-3 package/module/library" data-keywords="data analysis" data-status="active" data-cran="0">
+<g class="plot is-v3" tabindex="0" role="button" data-id="C01" data-search="torch-openreml patrick li australian national university `torch-openreml` is a pytorch-based framework for fitting flexible linear mixed-effects models using ai-reml optimisation. it represents covariance structures as differentiable computation graphs, allowing users to combine standard covariance components with custom, parameterised structures. the framework uses automatic differentiation and numerical optimisation to estimate variance and covariance parameters, with computations supported on cpus and compatible hardware accelerators through pytorch. it is designed for applications such as multi-environment trials, genotype-by-environment interaction, spatial modelling, and genomic prediction, while also providing a flexible framework for incorporating machine-learning-based covariance structures. data analysis linear mixed models numerical optimisation python gpl-3 package/module/library " data-keywords="data analysis" data-status="active" data-cran="0" data-res="applied">
 <title>torch-openreml — Patrick Li</title>
 <rect class="plot-fill" width="14" height="8.5"></rect>
 <line class="soil" x1="0.5" x2="13.5" y1="7.95" y2="7.95"></line>
@@ -631,7 +659,7 @@ active the package is.
 <text class="plot-name" x="0.6" y="3" font-size="1.47">torch-openreml</text>
 <text class="plot-by" x="0.6" y="4.15" font-size="0.9">Patrick Li</text>
 </g>
-<g class="plot is-v3" tabindex="0" role="button" data-id="C02" data-search="heritable emi tanaka australian national university reporting heritability estimates is an important to quantitative genetics studies and breeding experiments. here we provide functions to calculate various broad-sense heritabilities from 'asreml' and 'lme4' model objects. all methods we have implemented in this package have extensively discussed in the article by schmidt et al. (2019) data analysis multi-environment trials single environment trials r gpl-3 r package" data-keywords="data analysis" data-status="active" data-cran="1">
+<g class="plot is-v3" tabindex="0" role="button" data-id="C02" data-search="heritable emi tanaka australian national university reporting heritability estimates is an important to quantitative genetics studies and breeding experiments. here we provide functions to calculate various broad-sense heritabilities from 'asreml' and 'lme4' model objects. all methods we have implemented in this package have extensively discussed in the article by schmidt et al. (2019) data analysis multi-environment trials single environment trials r gpl-3 r package " data-keywords="data analysis" data-status="active" data-cran="1" data-res="applied">
 <title>heritable — Emi Tanaka</title>
 <rect class="plot-fill" width="14" height="8.5"></rect>
 <line class="soil" x1="0.5" x2="13.5" y1="7.95" y2="7.95"></line>
@@ -672,14 +700,14 @@ active the package is.
 </g>
 </g>
 </g>
-<text class="plot-id" x="0.55" y="1.35">C02</text>
 <circle class="plot-cran" cx="13.05" cy="1" r="0.38">
 <title>On CRAN</title>
 </circle>
+<text class="plot-id" x="0.55" y="1.35">C02</text>
 <text class="plot-name" x="0.6" y="3" font-size="1.6">heritable</text>
 <text class="plot-by" x="0.6" y="4.15" font-size="0.9">Emi Tanaka</text>
 </g>
-<g class="plot is-v3" tabindex="0" role="button" data-id="C03" data-search="broom.asreml emi tanaka australian national university processes asreml r objects into tidy objects data processing linear mixed models asreml r mit package/module/library" data-keywords="data processing" data-status="active" data-cran="0">
+<g class="plot is-v3" tabindex="0" role="button" data-id="C03" data-search="broom.asreml emi tanaka australian national university processes asreml r objects into tidy objects data processing linear mixed models asreml r mit package/module/library " data-keywords="data processing" data-status="active" data-cran="0" data-res="applied">
 <title>broom.asreml — Emi Tanaka</title>
 <rect class="plot-fill" width="14" height="8.5"></rect>
 <line class="soil" x1="0.5" x2="13.5" y1="7.95" y2="7.95"></line>
@@ -695,6 +723,69 @@ active the package is.
 <text class="plot-id" x="0.55" y="1.35">C03</text>
 <text class="plot-name" x="0.6" y="3" font-size="1.6">broom.asreml</text>
 <text class="plot-by" x="0.6" y="4.15" font-size="0.9">Emi Tanaka</text>
+</g>
+</g>
+<g class="block" data-letter="D">
+<text class="block-cap" data-name="University of Queensland"><tspan class="block-letter">Block D</tspan></text>
+<g class="block-extras"></g>
+<g class="plot is-v0 is-tray" tabindex="0" role="button" data-id="D01" data-search="apps sebastian lopez marcano university of queensland aagi apps is a django-based web platform that gives the australian grains industry one secure place to host and manage containerised software and analysis tools. its deployment framework uses github, github actions, docker and kubernetes. apps are added as git submodules referenced in a deployment manifest, built into docker containers and deployed to a kubernetes cluster running on gpu-enabled ardc nectar infrastructure. once deployed, the platform makes each app available as a live service at apps.aagi.org.au. it currently hosts shiny/streamlit/dash apps, computer vision models and api/dashboards. together, these make aagi research software reproducible, scalable and accessible to the grains research community. data analysis data processing data visualisation model diagnostics software and data access python currently unlicensed web applications (shiny app, python dash etc.) foundational research" data-keywords="data analysis|data processing|data visualisation|model diagnostics" data-status="unscored" data-cran="0" data-res="foundational">
+<title>apps — Sebastian Lopez Marcano (foundational research)</title>
+<rect class="plot-fill" width="29" height="8.5"></rect>
+<g class="tray-wide">
+<line class="soil" x1="0.5" x2="28.5" y1="7.95" y2="7.95"></line>
+<g class="crop">
+<g transform="translate(5.23 7.95)">
+<g class="plant" style="--d:0.20s">
+<g class="sway" style="--s:0.11s">
+<g class="g-v0" transform="rotate(-0.5) scale(0.90)"><path class="stubble" d="M-0.12 0 L-0.18 -0.45 M0.12 0 L0.16 -0.4"></path></g>
+</g>
+</g>
+</g>
+<g transform="translate(14.50 7.95)">
+<g class="plant" style="--d:0.23s">
+<g class="sway" style="--s:0.06s">
+<g class="g-v0" transform="rotate(1.2) scale(0.87)"><path class="stubble" d="M-0.12 0 L-0.18 -0.45 M0.12 0 L0.16 -0.4"></path></g>
+</g>
+</g>
+</g>
+<g transform="translate(23.77 7.95)">
+<g class="plant" style="--d:0.26s">
+<g class="sway" style="--s:0.00s">
+<g class="g-v0" transform="rotate(2.7) scale(0.84)"><path class="stubble" d="M-0.12 0 L-0.18 -0.45 M0.12 0 L0.16 -0.4"></path></g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g class="tray-tall">
+<line class="soil" x1="0.5" x2="13.5" y1="18.45" y2="18.45"></line>
+<g class="crop">
+<g transform="translate(2.73 18.45)">
+<g class="plant" style="--d:0.20s">
+<g class="sway" style="--s:0.11s">
+<g class="g-v0" transform="rotate(-0.5) scale(0.90)"><path class="stubble" d="M-0.12 0 L-0.18 -0.45 M0.12 0 L0.16 -0.4"></path></g>
+</g>
+</g>
+</g>
+<g transform="translate(7.00 18.45)">
+<g class="plant" style="--d:0.23s">
+<g class="sway" style="--s:0.06s">
+<g class="g-v0" transform="rotate(1.2) scale(0.87)"><path class="stubble" d="M-0.12 0 L-0.18 -0.45 M0.12 0 L0.16 -0.4"></path></g>
+</g>
+</g>
+</g>
+<g transform="translate(11.27 18.45)">
+<g class="plant" style="--d:0.26s">
+<g class="sway" style="--s:0.00s">
+<g class="g-v0" transform="rotate(2.7) scale(0.84)"><path class="stubble" d="M-0.12 0 L-0.18 -0.45 M0.12 0 L0.16 -0.4"></path></g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<text class="plot-id" x="0.55" y="1.35">D01</text>
+<text class="plot-name" x="0.6" y="3" font-size="1.6">apps</text>
+<text class="plot-by" x="0.6" y="4.15" font-size="0.9">Sebastian Lopez Marcano</text>
 </g>
 </g>
 </g>
@@ -740,6 +831,10 @@ Buffer
 <span>
 <i class="sw is-cran"></i>
 On CRAN
+</span>
+<span>
+<i class="sw is-tray"></i>
+Foundational research
 </span>
 <span class="legend-note">One plant per contributor</span>
 </div>
@@ -825,7 +920,7 @@ Plot A01 · Block A ·
 <p class="e-by">Sam Rogers · Adelaide University</p>
 <p class="e-status">
 Active
-<span> · last commit today</span>
+<span> · last commit yesterday</span>
 </p>
 <p class="e-desc">The goal of biometryassist is to provide functions to aid in the Design and Analysis of Agronomic-style experiments through easy access to documentation and helper functions, especially while teaching these concepts.</p>
 <dl class="e-list">
@@ -957,7 +1052,7 @@ Plot A02 · Block A ·
 <p class="e-by">Max Moldovan · Adelaide University</p>
 <p class="e-status">
 Active
-<span> · last commit 17 days ago</span>
+<span> · last commit 18 days ago</span>
 </p>
 <p class="e-desc">nert is an R package that gives an analyst direct access to gridded environmental data from Australia's Terrestrial Ecosystem Research Network (TERN): soil moisture, actual evapotranspiration, soil properties and classification, soil biodiversity, canopy height and vegetation phenology. Each dataset has its own reader function, and a batch function, collect_tern_data(), takes many locations and dates and returns the extracted values as a single data.table, ready for analysis. The data located on TERN's server as Cloud-Optimised GeoTIFFs and virtual rasters. nert reads them through GDAL's /vsicurl driver, so HTTP range requests fetch only the tiles a query needs and never the whole file. Each dataset has its own reader function, and all of them share one dispatcher that builds the URL, checks dates and parameters, authenticates with a TERN API key and returns a terra::SpatRaster. Retries use GDAL's own HTTP retry settings. The package is MIT-licensed and has about 950 unit tests, with CI on Linux, macOS and Windows across three R versions. It is currently in rOpenSci software peer review.</p>
 <dl class="e-list">
@@ -1068,7 +1163,7 @@ Plot A03 · Block A ·
 <p class="e-by">Sam Rogers · Adelaide University</p>
 <p class="e-status">
 Active
-<span> · last commit 24 days ago</span>
+<span> · last commit 25 days ago</span>
 </p>
 <p class="e-desc">The speed package optimises spatial experimental designs by rearranging treatments to improve statistical efficiency while maintaining statistical validity. It uses simulated annealing to: Minimise treatment adjacency (reducing neighbour effects) Maintain spatial balance across rows and columns Respect blocking constraints if specified Provide visualisation tools for design evaluation</p>
 <dl class="e-list">
@@ -1156,7 +1251,7 @@ Plot A04 · Block A ·
 <p class="e-by">Julian Taylor · Adelaide University</p>
 <p class="e-status">
 Active
-<span> · last commit 30 days ago</span>
+<span> · last commit 31 days ago</span>
 </p>
 <p class="e-desc">wgAim (whole genome Analysis using integrated modelling) is a unified whole-genome analysis toolkit for plant breeding populations, built entirely around the ASReml-R linear mixed modelling engine. It capable of readying genetic marker data for analysis as well as conducting univariate and multi-xx QTL, GWAS and genomic prediction analyses. Additional to the genomic analyses, it has a suite of visualisations to help intepret the results of the analyses.</p>
 <dl class="e-list">
@@ -1246,7 +1341,7 @@ Plot A05 · Block A ·
 <p class="e-by">Julian Taylor · Adelaide University</p>
 <p class="e-status">
 Active
-<span> · last commit 58 days ago</span>
+<span> · last commit 59 days ago</span>
 </p>
 <p class="e-desc">The biomAid package has been specifically built to provide biometricians with flexible functions for interpreting and further modelling of fixed and random effects from complex linear mixed models fitted with software such as ASReml-R V4. There are tools for summarising and interpreting effects from factor analytic models, conducting bespoke multiple comparisons, conducting random and fixed regressions of correlated effects, calculating accuracy and generalised heritability, simulating multi-environment multi-treatment data and padding out data from irregular trial layouts. See the GitHub repository for more information.</p>
 <dl class="e-list">
@@ -1329,7 +1424,7 @@ Plot B01 · Block B ·
 <p class="e-by">Adam Sparks · Curtin University</p>
 <p class="e-status">
 Active
-<span> · last commit 7 days ago</span>
+<span> · last commit 8 days ago</span>
 </p>
 <p class="e-desc">Extracts point data for a given GPS coordinate that includes soil data, weather data and GRDC agro-ecological zone information at that point in Australia.</p>
 <dl class="e-list">
@@ -1408,7 +1503,7 @@ Plot B02 · Block B ·
 <p class="e-by">Adam Sparks · Curtin University</p>
 <p class="e-status">
 Active
-<span> · last commit 11 days ago</span>
+<span> · last commit 12 days ago</span>
 </p>
 <p class="e-desc">Possibly my truest "desk-drawer" code example, a catch-all of useful functions, create climographs using {ggplot2}, calculate the mode in R, get a list of weather station data from SILO, ensure lon-lat values are in Oz, and a few others.</p>
 <dl class="e-list">
@@ -1503,7 +1598,7 @@ Plot B03 · Block B ·
 <p class="e-by">Irina Kuznetsova · Curtin University</p>
 <p class="e-status">
 Active
-<span> · last commit 30 days ago</span>
+<span> · last commit 31 days ago</span>
 </p>
 <p class="e-desc">scShardSplitRef designed for researchers working with multiome single-cell data from species that require building a custom reference genome, particularly when one or more chromosomes/contigs in the reference FASTA exceed the Cell Ranger ARC limit of 536.8Mb (2^29 bases). scShardSplitRef enables splitting of long chromosomes/contigs generating shorter fragments that are compatible with Cell Ranger ARC requirements.</p>
 <dl class="e-list">
@@ -1688,7 +1783,7 @@ Plot C01 · Block C ·
 <p class="e-by">Patrick Li · Australian National University</p>
 <p class="e-status">
 Active
-<span> · last commit 7 days ago</span>
+<span> · last commit 8 days ago</span>
 </p>
 <p class="e-desc">`torch-openreml` is a PyTorch-based framework for fitting flexible linear mixed-effects models using AI-REML optimisation. It represents covariance structures as differentiable computation graphs, allowing users to combine standard covariance components with custom, parameterised structures. The framework uses automatic differentiation and numerical optimisation to estimate variance and covariance parameters, with computations supported on CPUs and compatible hardware accelerators through PyTorch. It is designed for applications such as multi-environment trials, genotype-by-environment interaction, spatial modelling, and genomic prediction, while also providing a flexible framework for incorporating machine-learning-based covariance structures.</p>
 <dl class="e-list">
@@ -1797,7 +1892,7 @@ Plot C02 · Block C ·
 <p class="e-by">Emi Tanaka · Australian National University</p>
 <p class="e-status">
 Active
-<span> · last commit 53 days ago</span>
+<span> · last commit 54 days ago</span>
 </p>
 <p class="e-desc">Reporting heritability estimates is an important to quantitative genetics studies and breeding experiments. Here we provide functions to calculate various broad-sense heritabilities from 'asreml' and 'lme4' model objects. All methods we have implemented in this package have extensively discussed in the article by Schmidt et al. (2019)</p>
 <dl class="e-list">
@@ -1878,7 +1973,7 @@ Plot C03 · Block C ·
 <p class="e-by">Emi Tanaka · Australian National University</p>
 <p class="e-status">
 Active
-<span> · last commit 53 days ago</span>
+<span> · last commit 54 days ago</span>
 </p>
 <p class="e-desc">Processes asreml R objects into tidy objects</p>
 <dl class="e-list">
@@ -1936,6 +2031,102 @@ Linear mixed models<span class="dot">·</span>asreml
 <p class="e-links">
 <a href="https://github.com/anu-aagi/broom.asreml" target="_blank" rel="noopener">Repository ↗</a>
 <a href="mailto:emi.tanaka@anu.edu.au">Email maintainer</a>
+</p>
+</template>
+<template data-for="D01">
+<svg class="e-crop" viewbox="0 0 26 4.2" preserveaspectratio="xMinYMax meet" aria-hidden="true">
+<line class="soil" x1="0" x2="26" y1="3.9" y2="3.9"></line>
+<g transform="translate(5.13 3.90)">
+<g class="plant" style="--d:0.03s">
+<g class="sway" style="--s:0.11s">
+<g class="g-v0" transform="rotate(-0.5) scale(0.99)"><path class="stubble" d="M-0.12 0 L-0.18 -0.45 M0.12 0 L0.16 -0.4"></path></g>
+</g>
+</g>
+</g>
+<g transform="translate(13.00 3.90)">
+<g class="plant" style="--d:0.06s">
+<g class="sway" style="--s:0.06s">
+<g class="g-v0" transform="rotate(1.2) scale(0.96)"><path class="stubble" d="M-0.12 0 L-0.18 -0.45 M0.12 0 L0.16 -0.4"></path></g>
+</g>
+</g>
+</g>
+<g transform="translate(20.87 3.90)">
+<g class="plant" style="--d:0.09s">
+<g class="sway" style="--s:0.00s">
+<g class="g-v0" transform="rotate(2.7) scale(0.94)"><path class="stubble" d="M-0.12 0 L-0.18 -0.45 M0.12 0 L0.16 -0.4"></path></g>
+</g>
+</g>
+</g>
+</svg>
+<p class="e-kicker">
+Plot D01 · Block D · 
+<span class="e-pos"></span>
+</p>
+<p class="e-research">
+<i class="sw is-tray" aria-hidden="true"></i>
+Foundational research
+</p>
+<h2 class="e-name">
+<a href="https://apps.aagi.org.au/" target="_blank" rel="noopener">apps</a>
+</h2>
+<p class="e-by">Sebastian Lopez Marcano · University of Queensland</p>
+<p class="e-status">Unscored</p>
+<p class="e-desc">AAGI Apps is a Django-based web platform that gives the Australian grains industry one secure place to host and manage containerised software and analysis tools. Its deployment framework uses GitHub, GitHub Actions, Docker and Kubernetes. Apps are added as Git submodules referenced in a deployment manifest, built into Docker containers and deployed to a Kubernetes cluster running on GPU-enabled ARDC Nectar infrastructure. Once deployed, the platform makes each app available as a live service at apps.aagi.org.au. It currently hosts shiny/streamlit/dash apps, computer vision models and API/dashboards. Together, these make AAGI research software reproducible, scalable and accessible to the grains research community.</p>
+<dl class="e-list">
+<div class="e-row">
+<dt>Language</dt>
+<dd>Python</dd>
+</div>
+<div class="e-row">
+<dt>Licence</dt>
+<dd>Currently Unlicensed</dd>
+</div>
+<div class="e-row">
+<dt>Type</dt>
+<dd>Web Applications (Shiny App, Python Dash etc.)</dd>
+</div>
+<div class="e-row">
+<dt>CRAN</dt>
+<dd>—</dd>
+</div>
+<div class="e-row">
+<dt>First commit</dt>
+<dd>—</dd>
+</div>
+<div class="e-row">
+<dt>Last commit</dt>
+<dd>—</dd>
+</div>
+<div class="e-row">
+<dt>Hosted on</dt>
+<dd>—</dd>
+</div>
+<div class="e-row">
+<dt>Stars</dt>
+<dd>—</dd>
+</div>
+<div class="e-row">
+<dt>Contributors</dt>
+<dd>—</dd>
+</div>
+<div class="e-row" title="cranlogs, last 30 days">
+<dt>CRAN downloads, last month</dt>
+<dd>—</dd>
+</div>
+<div class="e-row" title="cranlogs, since Oct 2012">
+<dt>CRAN downloads, all time</dt>
+<dd>—</dd>
+</div>
+</dl>
+<h3 class="e-h">Code keywords</h3>
+<p class="e-tags">
+Data Analysis<span class="dot">·</span>Data Processing<span class="dot">·</span>Data Visualisation<span class="dot">·</span>Model Diagnostics
+</p>
+<h3 class="e-h">Topics</h3>
+<p class="e-tags">Software and Data Access</p>
+<p class="e-links">
+<a href="https://apps.aagi.org.au/" target="_blank" rel="noopener">Repository ↗</a>
+<a href="mailto:s.lopezmarcano@uq.edu.au">Email maintainer</a>
 </p>
 </template>
 </div>
