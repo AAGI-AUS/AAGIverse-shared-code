@@ -1,5 +1,5 @@
 ---
-pagetitle: "Trial plan"
+pagetitle: "Dashboard"
 execute:
   freeze: false
   echo: false
@@ -63,7 +63,7 @@ header <- tags$header(
     class = "plan-head",
     div(
       class = "plan-title",
-      h1("Trial plan"),
+      h1("Dashboard"),
       p(
         role = "status",
         strong(id = "n-match", nrow(plots)),

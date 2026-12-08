@@ -17,7 +17,7 @@ website:
       - href: database/dtable.qmd
         text: Explore Database
       - href: database/field.qmd
-        text: Trial plan (prototype)
+        text: Dashboard
 
 format:
   html:
