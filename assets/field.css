@@ -23,14 +23,15 @@ body:has(#plan) main {
 }
 
 .plan {
-  --green: #00573c;
-  --green-deep: #003d2a;
-  --sage: #8cc0ae;
-  --mint: #e4efe9;
-  --ink: #1c1c1c;
-  --muted: #5d6560;
-  --rule: #dde2de;
-  --surface: #f7f9f8;
+  /* mirrors the brand tokens in assets/aagi.scss */
+  --green: #05534b;
+  --green-deep: #033b36;
+  --sage: #8fbdb6;
+  --mint: #eef6f4;
+  --ink: #343a40;
+  --muted: #6c757d;
+  --rule: #dee2e6;
+  --surface: #f8f9fa;
 
   /* plot fill by activity level */
   --v3: #eef6f1;
