@@ -7,6 +7,12 @@ project:
 website:
   title: "AAGI Shared Code"
   navbar:
+    # White-wordmark AAGI logo (the same SVG the AAGI Symposium 2026 site
+    # uses) so it reads on the dark bar. The logo already says "AAGI", so
+    # the bar title drops it; the site title (tab, search) keeps the full name.
+    logo: assets/aagi-logo-white.svg
+    logo-alt: "AAGI: Analytics for the Australian Grains Industry"
+    title: "Shared Code"
     left:
       - href: database/index.qmd
         text: About

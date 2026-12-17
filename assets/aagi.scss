@@ -5,20 +5,21 @@
 // ─────────────────────────────────────────────────────────────
 // Brand tokens
 //
-// Sampled by eye from a screenshot of grdc.com.au, so treat these
-// as close-but-unverified. If you have the official brand hexes,
-// this block is the only place that needs changing.
+// Matched to the AAGI Symposium 2026 site
+// (symposium2026.aagi.org.au): its teal #05534b / #033b36 / #eef6f4
+// and its slate navbar and Bootstrap greys, taken from its CSS.
+// assets/field.css mirrors these as CSS variables; keep them in step.
 // ─────────────────────────────────────────────────────────────
 
-$green-dark:   #00573c;   // primary: links, active state, emphasis
-$green-deep:   #003d2a;   // hover / pressed
-$sage:         #8cc0ae;   // accent: focus rings, hover borders
-$mint:         #e4efe9;   // pale surface: callouts, active chips
-$charcoal:     #2e2e2e;   // main navigation bar
-$ink:          #1c1c1c;   // body text
-$muted:        #5d6560;   // secondary text
-$rule:         #dde2de;   // hairline borders
-$surface:      #f7f9f8;   // subtle panel fill
+$green-dark:   #05534b;   // primary teal: links, table heads, active state
+$green-deep:   #033b36;   // hover / pressed, heavy rules under teal
+$sage:         #8fbdb6;   // light teal: hover borders, secondary accents
+$mint:         #eef6f4;   // pale teal surface: callouts, active chips
+$charcoal:     #343a40;   // main navigation bar (slate)
+$ink:          #343a40;   // body text
+$muted:        #6c757d;   // secondary text
+$rule:         #dee2e6;   // hairline borders
+$surface:      #f8f9fa;   // subtle panel fill
 $amber:        #b7791f;   // "maintained" status
 $stone:        #9aa19d;   // "dormant" status
 
@@ -47,11 +48,16 @@ $border-radius-lg:   0.5rem;
 $border-color:       $rule;
 
 $navbar-bg:          $charcoal;
-$navbar-fg:          #ffffff;
-$navbar-hl:          $sage;
+$navbar-fg:          #cacccd;
+$navbar-hl:          #b8cbf6;   // active / hover link, as on the symposium site
 
-$footer-bg:          $charcoal;
-$footer-fg:          #ffffff;
+$footer-bg:          $surface;
+$footer-fg:          #727373;
+
+// Quarto derives each callout's edge, header tint and icon from these.
+$callout-color-note:     $green-dark;
+$callout-color-tip:      $green-dark;
+$callout-color-important: $green-deep;
 
 
 /*-- scss:rules --*/
@@ -130,13 +136,63 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
     letter-spacing: 0.01em;
   }
 
+  // Logo mark and title read as one lockup: mark, hairline divider, title.
+  .navbar-brand-container {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar-brand.navbar-brand-logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    align-self: center;
+    margin-right: 0;
+    padding-block: 0.45rem;
+    padding-right: 0.95rem;
+
+    // A short, centred hairline rather than a full-height rule.
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      height: 1.6rem;
+      transform: translateY(-50%);
+      border-right: 1px solid rgba(255, 255, 255, 0.22);
+    }
+  }
+
+  .navbar-logo {
+    height: 2.9rem;
+    max-height: none;
+    width: auto;
+    transition: transform 0.2s ease;
+  }
+
+  .navbar-brand-logo:hover .navbar-logo { transform: scale(1.05); }
+
+  .navbar-brand:not(.navbar-brand-logo) {
+    padding-left: 0.95rem;
+  }
+
+  // On phones the divider and gap just cost space.
+  @media (max-width: 575.98px) {
+    .navbar-brand.navbar-brand-logo { padding-right: 0.5rem; &::after { display: none; } }
+    .navbar-brand:not(.navbar-brand-logo) { padding-left: 0; margin-right: 0; }
+    .navbar-logo { height: 1.9rem; }
+    .navbar-title { font-size: 1.05rem; }
+    // Quarto reserves 115px for the toggler and search; ~95px is enough.
+    .navbar-brand-container { max-width: calc(100% - 95px); }
+  }
+
   .nav-link {
     font-weight: 500;
     padding-inline: 1rem !important;
   }
 
   .nav-link:hover,
-  .nav-link.active { color: $sage !important; }
+  .nav-link.active { color: $navbar-hl !important; }
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -161,7 +217,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
     &:focus {
       outline: none;
       border-color: $sage;
-      box-shadow: 0 0 0 3px rgba(140, 192, 174, 0.38);
+      box-shadow: 0 0 0 3px rgba($green-dark, 0.22);
     }
   }
 }
@@ -227,7 +283,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
     &:focus {
       outline: none;
       border-color: $sage;
-      box-shadow: 0 0 0 3px rgba(140, 192, 174, 0.38);
+      box-shadow: 0 0 0 3px rgba($green-dark, 0.22);
     }
   }
 }
@@ -252,7 +308,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   &:focus {
     outline: none;
     border-color: $sage;
-    box-shadow: 0 0 0 3px rgba(140, 192, 174, 0.38);
+    box-shadow: 0 0 0 3px rgba($green-dark, 0.22);
   }
 }
 
@@ -310,7 +366,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
 
   &:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(140, 192, 174, 0.45);
+    box-shadow: 0 0 0 3px rgba($green-dark, 0.28);
   }
 }
 
@@ -352,7 +408,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
     outline: none;
     border-color: $sage;
     background: $surface;
-    box-shadow: 0 0 0 3px rgba(140, 192, 174, 0.38);
+    box-shadow: 0 0 0 3px rgba($green-dark, 0.22);
   }
 
   &.is-active {
@@ -477,13 +533,13 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   &:hover { background: $green-deep; }
 
   &:disabled {
-    background: #b9c3be;
+    background: #adb5bd;
     cursor: default;
   }
 
   &:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(140, 192, 174, 0.6);
+    box-shadow: 0 0 0 3px rgba($green-dark, 0.35);
   }
 }
 
@@ -525,7 +581,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   color: $green-deep;
 
   &:hover {
-    background: #d6e8de;
+    background: #dcece8;
     border-color: $green-dark;
   }
 }
@@ -575,7 +631,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
 
   &:hover {
     border-color: $sage;
-    box-shadow: 0 4px 14px rgba(0, 87, 60, 0.07);
+    box-shadow: 0 4px 14px rgba($green-dark, 0.07);
   }
 }
 
@@ -599,7 +655,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
 
   .status-ago { font-weight: 400; color: $muted; margin-left: -0.25rem; }
 
-  &.is-active { color: $green-dark; &::before { background: $green-dark; box-shadow: 0 0 0 3px rgba(0, 87, 60, 0.18); } }
+  &.is-active { color: $green-dark; &::before { background: $green-dark; box-shadow: 0 0 0 3px rgba($green-dark, 0.18); } }
   &.is-maintained { color: $amber; &::before { background: $amber; } }
 }
 
@@ -779,12 +835,14 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
 
 div.callout {
   border: 1px solid $rule;
-  border-left-width: 4px;
-  border-radius: $border-radius;
+  border-left-width: 5px;
+  border-radius: $border-radius-lg;
   background-color: $mint;
 
-  .callout-title {
-    background-color: transparent !important;
+  .callout-header { background-color: transparent !important; }
+
+  .callout-title,
+  .callout-title-container {
     font-family: "Poppins", sans-serif;
     font-weight: 600;
     color: $green-deep;
@@ -795,8 +853,6 @@ div.callout {
   .callout-body-container { background-color: transparent; }
 }
 
-div.callout-note { border-left-color: $green-dark; }
-div.callout-tip  { border-left-color: $sage; }
 
 // ─────────────────────────────────────────────────────────────
 // Buttons
@@ -872,15 +928,15 @@ div.callout-tip  { border-left-color: $sage; }
 }
 
 .cta-button {
-  box-shadow: 0 3px 10px rgba(0, 87, 60, 0.18);
+  box-shadow: 0 3px 10px rgba($green-dark, 0.18);
   transition: background-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
 
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(0, 87, 60, 0.22);
+    box-shadow: 0 6px 16px rgba($green-dark, 0.22);
   }
 
-  &:focus-visible { box-shadow: 0 0 0 3px rgba(140, 192, 174, 0.6); }
+  &:focus-visible { box-shadow: 0 0 0 3px rgba($green-dark, 0.35); }
 
   &::after { content: " \2192"; }
 }
@@ -938,7 +994,7 @@ div.callout-tip  { border-left-color: $sage; }
   &:hover {
     transform: translateY(-3px);
     border-color: $sage;
-    box-shadow: 0 8px 22px rgba(0, 87, 60, 0.13);
+    box-shadow: 0 8px 22px rgba($green-dark, 0.13);
   }
 
   // Emi's portrait is wrapped in a link; the others are bare <img>.
@@ -990,12 +1046,13 @@ div.callout-tip  { border-left-color: $sage; }
 main table {
   font-size: 0.92rem;
 
+  // Solid teal header, as in the symposium's "Schedule at a Glance".
   thead th {
-    background: $mint;
+    background: $green-dark;
     font-family: "Poppins", sans-serif;
     font-weight: 600;
-    color: $green-deep;
-    border-bottom: 2px solid $green-dark;
+    color: #fff;
+    border-bottom: 3px solid $green-deep;
   }
 
   td { vertical-align: top; }
@@ -1006,8 +1063,9 @@ main table {
 // ─────────────────────────────────────────────────────────────
 
 .nav-footer {
-  border-top: none;
   font-size: 0.9rem;
 
-  a { color: $sage; }
+  border-top: 1px solid $rule;
+
+  a { color: $green-dark; }
 }
