@@ -9,9 +9,9 @@ This project was motivated by our team’s desire to:
 
 - Reduce duplication in our coding practices
 - Offer shared resources to support growing AAGI community, especially
-  new comers
+  newcomers
 - Improve statistical rigour and coding practices
-- Create opportunites to connect and collaborate
+- Create opportunities to connect and collaborate
 - Identify areas of greatest code duplication/overlap for creating
   software
 
@@ -35,7 +35,7 @@ This project is built using Quarto and dependencies are managed using
 To get started:
 
 1.  Clone this repository locally to your computer
-2.  Open it in RStudio of your choosen IDE
+2.  Open it in RStudio or your chosen IDE
 3.  Install `renv`
 
 ``` r
@@ -71,5 +71,25 @@ team](https://aagi-aus.github.io/AAGIverse-shared-code/database/#our-team).
 ## Reach out
 
 We are always open to feedback and welcome new ideas. Please submit a
-[GitHub Issue](https://github.com/AAGI-AUS/AAGIverse-shared-code/issues)
-or reach out the team on our [Contact Us page]()
+[GitHub Issue](https://github.com/AAGI-AUS/AAGIverse-shared-code/issues),
+email <aagi@uq.edu.au>, or see the [Contact
+section](https://aagi-aus.github.io/AAGIverse-shared-code/database/#contact)
+of the website.
+
+## Licence
+
+The code in this repository is licensed under the [GNU General Public
+License v3.0](LICENSE).
+
+**Logos and partner marks are excluded from the GPL.** The AAGI logo and
+the GRDC and strategic partner logos (Adelaide University, Curtin
+University, the University of Queensland), including
+`assets/aagi-logo-white.svg`, `assets/aagi-logo.webp` and
+`assets/AAGI_GRDC_Strategic_Partners_Block_2026_(Portrait).svg`, remain
+the sole copyright of the GRDC, AAGI and its strategic partners. They are
+included for use on this AAGI website only and are not licensed for
+public use: any reproduction, modification or sharing outside an AAGI
+context must first be approved by the GRDC and the AAGI strategic
+partners. See the [AAGI Style Guide and
+Logos](https://github.com/AAGI-AUS/AAGI-Style-Guide-and-Logos#copyright-and-usage-restrictions)
+repository.

@@ -7,20 +7,20 @@ title: "AAGI Shared Code Database"
 This project was motivated by our team's desire to:
 
 - Reduce duplication in our coding practices
-- Offer shared resources to support growing AAGI community, especially new comers
+- Offer shared resources to support growing AAGI community, especially newcomers
 - Improve statistical rigour and coding practices
-- Create opportunites to connect and collaborate
+- Create opportunities to connect and collaborate
 - Identify greatest code duplication/overlap for creating software
 
 ## What is desk drawer code?
 
-Desk drawer code refers to functions that have been created and reused for multiple projects. They may not be neccesarily packaged but have stood the test of successive projects. This type of code often resides in personal folders or your one's "desk drawers" making it less accessible to others who might benefit from its use. This project is about bringing that code to one place for the benefit of the wider AAGI community.
+Desk drawer code refers to functions that have been created and reused for multiple projects. They may not necessarily be packaged but have stood the test of successive projects. This type of code often resides in personal folders or your one's "desk drawers" making it less accessible to others who might benefit from its use. This project is about bringing that code to one place for the benefit of the wider AAGI community.
 
 ### Attributes based on usage
 
 Code that is:
 
-- in regularly use (implies is up-to-date) in your analytical workflow
+- in regular use (implies it is up to date) in your analytical workflow
 - often duplicated across projects for their usefulness
 - shared with others because it also solves a common problem
 - reused and improved over successive projects
@@ -41,6 +41,14 @@ Code that:
 - Makes your code tidy, readable. It's modularised
 - The workload on common tasks are reduced.
 
+
+## Contact {#contact}
+
+Questions about the database, sharing your code, or IP and licensing? We're happy to help.
+
+- **Email:** [aagi@uq.edu.au](mailto:aagi@uq.edu.au)
+- **GitHub:** open an [issue](https://github.com/AAGI-AUS/AAGIverse-shared-code/issues){target="_blank" rel="noopener"} for bugs, corrections to an entry, or suggestions
+- **Submit code:** use the [submission form]({{< var submission-form >}}){target="_blank" rel="noopener"}, or see [Contribute](contribute.qmd)
 
 ## Our team {#team}
 

@@ -1,41 +1,52 @@
 /*-- scss:defaults --*/
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+// Code only. Body and headings use the AAGI brand font (see below), which
+// is not a web font we can load, so nothing else is imported.
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
 
 // ─────────────────────────────────────────────────────────────
 // Brand tokens
 //
-// Matched to the AAGI Symposium 2026 site
-// (symposium2026.aagi.org.au): its teal #05534b / #033b36 / #eef6f4
-// and its slate navbar and Bootstrap greys, taken from its CSS.
+// From the AAGI Logo Guidelines (updated April 2026) in
+// github.com/AAGI-AUS/AAGI-Style-Guide-and-Logos:
+//   teal  #00808C  Pantone 321U, "the main colour for AAGI material"
+//   lime  #B7D539  Pantone 381U, accent only, not for large blocks
+//   grey  #414042  Black 90%, the logo's wordmark colour
+// Tints and the darker hover teal are derived from those three.
 // assets/field.css mirrors these as CSS variables; keep them in step.
 // ─────────────────────────────────────────────────────────────
 
-$green-dark:   #05534b;   // primary teal: links, table heads, active state
-$green-deep:   #033b36;   // hover / pressed, heavy rules under teal
-$sage:         #8fbdb6;   // light teal: hover borders, secondary accents
-$mint:         #eef6f4;   // pale teal surface: callouts, active chips
-$charcoal:     #343a40;   // main navigation bar (slate)
-$ink:          #343a40;   // body text
-$muted:        #6c757d;   // secondary text
-$rule:         #dee2e6;   // hairline borders
-$surface:      #f8f9fa;   // subtle panel fill
+$teal:         #00808C;   // primary: links, buttons, table heads, active state
+$teal-deep:    #00666f;   // hover / pressed (teal darkened ~20%)
+$teal-light:   #80bfc5;   // hover borders, secondary accents (50% tint)
+$teal-tint:    #e5f2f3;   // pale surface: callouts, active chips (10% tint)
+$lime:         #B7D539;   // accent: active nav link, small highlights only
+$grey:         #414042;   // navigation bar
+$ink:          #414042;   // body text and headings
+$muted:        #6d6e71;   // secondary text (grey tint, 5:1 on white)
+$rule:         #e1e1e2;   // hairline borders
+$surface:      #f5f5f5;   // subtle panel fill
 $amber:        #b7791f;   // "maintained" status
-$stone:        #9aa19d;   // "dormant" status
+$stone:        #9a9a9c;   // "dormant" status
+
+// Guidelines: Proxima Nova, or Arial where it is not available. Proxima
+// Nova is a licensed font, so it shows only where it is installed (or if
+// an AAGI Adobe Fonts kit is added to the page); everyone else gets Arial.
+$font-brand: "Proxima Nova", "proxima-nova", Arial, Helvetica, sans-serif;
 
 // ─────────────────────────────────────────────────────────────
 // Bootstrap / Quarto overrides
 // ─────────────────────────────────────────────────────────────
 
-$primary:            $green-dark;
+$primary:            $teal;
 $body-color:         $ink;
 $body-bg:            #ffffff;
-$link-color:         $green-dark;
-$link-hover-color:   $green-deep;
+$link-color:         $teal;
+$link-hover-color:   $teal-deep;
 
-$font-family-sans-serif:  "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$font-family-sans-serif:  $font-brand;
 $font-family-monospace:   "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-$headings-font-family:    "Poppins", #{$font-family-sans-serif};
+$headings-font-family:    $font-brand;
 $headings-font-weight:    600;
 $headings-color:          $ink;
 
@@ -47,17 +58,17 @@ $border-radius:      0.3rem;
 $border-radius-lg:   0.5rem;
 $border-color:       $rule;
 
-$navbar-bg:          $charcoal;
-$navbar-fg:          #cacccd;
-$navbar-hl:          #b8cbf6;   // active / hover link, as on the symposium site
+$navbar-bg:          $grey;
+$navbar-fg:          #ffffff;
+$navbar-hl:          $lime;
 
-$footer-bg:          $surface;
-$footer-fg:          #727373;
+$footer-bg:          #ffffff;
+$footer-fg:          $muted;
 
 // Quarto derives each callout's edge, header tint and icon from these.
-$callout-color-note:     $green-dark;
-$callout-color-tip:      $green-dark;
-$callout-color-important: $green-deep;
+$callout-color-note:     $teal;
+$callout-color-tip:      $teal;
+$callout-color-important: $teal-deep;
 
 
 /*-- scss:rules --*/
@@ -131,7 +142,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   padding-block: 0.1rem;
 
   .navbar-brand {
-    font-family: "Poppins", sans-serif;
+    font-family: $headings-font-family;
     font-weight: 700;
     letter-spacing: 0.01em;
   }
@@ -148,7 +159,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
     align-items: center;
     align-self: center;
     margin-right: 0;
-    padding-block: 0.45rem;
+    padding-block: 0.2rem;
     padding-right: 0.95rem;
 
     // A short, centred hairline rather than a full-height rule.
@@ -157,32 +168,31 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
       position: absolute;
       right: 0;
       top: 50%;
-      height: 1.6rem;
+      height: 1.5rem;
       transform: translateY(-50%);
-      border-right: 1px solid rgba(255, 255, 255, 0.22);
+      border-right: 1px solid rgba(255, 255, 255, 0.25);
     }
   }
 
+  // A ~65px bar with the logo at 120px wide. Note: the AAGI Logo
+  // Guidelines (2026) set a 220px minimum width online; this is a
+  // deliberate choice to keep the bar compact. Shown as supplied: no
+  // recolouring.
   .navbar-logo {
-    height: 2.9rem;
+    width: 120px;
+    height: auto;
     max-height: none;
-    width: auto;
-    transition: transform 0.2s ease;
   }
 
-  .navbar-brand-logo:hover .navbar-logo { transform: scale(1.05); }
-
   .navbar-brand:not(.navbar-brand-logo) {
-    padding-left: 0.95rem;
+    padding-left: 1.1rem;
+    font-size: 1.1rem;
   }
 
   // On phones the divider and gap just cost space.
   @media (max-width: 575.98px) {
-    .navbar-brand.navbar-brand-logo { padding-right: 0.5rem; &::after { display: none; } }
+    .navbar-brand.navbar-brand-logo { padding-right: 0.6rem; &::after { display: none; } }
     .navbar-brand:not(.navbar-brand-logo) { padding-left: 0; margin-right: 0; }
-    .navbar-logo { height: 1.9rem; }
-    .navbar-title { font-size: 1.05rem; }
-    // Quarto reserves 115px for the toggler and search; ~95px is enough.
     .navbar-brand-container { max-width: calc(100% - 95px); }
   }
 
@@ -216,8 +226,8 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
 
     &:focus {
       outline: none;
-      border-color: $sage;
-      box-shadow: 0 0 0 3px rgba($green-dark, 0.22);
+      border-color: $teal-light;
+      box-shadow: 0 0 0 3px rgba($teal, 0.22);
     }
   }
 }
@@ -248,15 +258,15 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 
   &:hover {
-    background: $mint;
-    border-color: $sage;
-    color: $green-deep;
+    background: $teal-tint;
+    border-color: $teal-light;
+    color: $teal-deep;
   }
 }
 
 .chip-link-all {
   font-weight: 600;
-  color: $green-dark;
+  color: $teal;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -282,8 +292,8 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
 
     &:focus {
       outline: none;
-      border-color: $sage;
-      box-shadow: 0 0 0 3px rgba($green-dark, 0.22);
+      border-color: $teal-light;
+      box-shadow: 0 0 0 3px rgba($teal, 0.22);
     }
   }
 }
@@ -307,8 +317,8 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
 
   &:focus {
     outline: none;
-    border-color: $sage;
-    box-shadow: 0 0 0 3px rgba($green-dark, 0.22);
+    border-color: $teal-light;
+    box-shadow: 0 0 0 3px rgba($teal, 0.22);
   }
 }
 
@@ -355,18 +365,18 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   cursor: pointer;
   transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 
-  &:hover { border-color: $sage; background: $surface; }
+  &:hover { border-color: $teal-light; background: $surface; }
 
   &[aria-pressed="true"] {
-    background: $green-dark;
-    border-color: $green-dark;
+    background: $teal;
+    border-color: $teal;
     color: #fff;
     font-weight: 500;
   }
 
   &:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba($green-dark, 0.28);
+    box-shadow: 0 0 0 3px rgba($teal, 0.28);
   }
 }
 
@@ -399,21 +409,21 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   transition: border-color 0.14s, background 0.14s, box-shadow 0.14s;
 
   &:hover {
-    border-color: $sage;
+    border-color: $teal-light;
     background: $surface;
   }
 
   &:focus-visible,
   &[aria-expanded="true"] {
     outline: none;
-    border-color: $sage;
+    border-color: $teal-light;
     background: $surface;
-    box-shadow: 0 0 0 3px rgba($green-dark, 0.22);
+    box-shadow: 0 0 0 3px rgba($teal, 0.22);
   }
 
   &.is-active {
-    border-color: $green-dark;
-    color: $green-dark;
+    border-color: $teal;
+    color: $teal;
     font-weight: 600;
   }
 }
@@ -435,7 +445,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   height: 1.3rem;
   padding: 0 0.35rem;
   border-radius: 999px;
-  background: $green-dark;
+  background: $teal;
   color: #fff;
   font: 600 0.72rem $font-family-sans-serif;
 
@@ -466,7 +476,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   margin: 0;
   padding-bottom: 0;
   border-bottom: 0;
-  font: 600 0.98rem "Poppins", sans-serif;
+  font: 600 0.98rem $headings-font-family;
 }
 
 .fp-close {
@@ -495,7 +505,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
 
 .facet-label {
   margin: 0 0 0.45rem;
-  font: 600 0.66rem "Poppins", sans-serif;
+  font: 600 0.66rem $headings-font-family;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: $muted;
@@ -523,14 +533,14 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   padding: 0.5rem 1.15rem;
   border: 0;
   border-radius: 999px;
-  background: $green-dark;
+  background: $teal;
   color: #fff;
   font: inherit;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
 
-  &:hover { background: $green-deep; }
+  &:hover { background: $teal-deep; }
 
   &:disabled {
     background: #adb5bd;
@@ -539,7 +549,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
 
   &:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba($green-dark, 0.35);
+    box-shadow: 0 0 0 3px rgba($teal, 0.35);
   }
 }
 
@@ -576,13 +586,13 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   gap: 0.4rem;
   padding: 0.22rem 0.55rem 0.22rem 0.75rem;
   font-size: 0.8rem;
-  background: $mint;
-  border-color: $sage;
-  color: $green-deep;
+  background: $teal-tint;
+  border-color: $teal-light;
+  color: $teal-deep;
 
   &:hover {
-    background: #dcece8;
-    border-color: $green-dark;
+    background: #d2e8ea;
+    border-color: $teal;
   }
 }
 
@@ -630,8 +640,8 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 
   &:hover {
-    border-color: $sage;
-    box-shadow: 0 4px 14px rgba($green-dark, 0.07);
+    border-color: $teal-light;
+    box-shadow: 0 4px 14px rgba($teal, 0.07);
   }
 }
 
@@ -655,13 +665,13 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
 
   .status-ago { font-weight: 400; color: $muted; margin-left: -0.25rem; }
 
-  &.is-active { color: $green-dark; &::before { background: $green-dark; box-shadow: 0 0 0 3px rgba($green-dark, 0.18); } }
+  &.is-active { color: $teal; &::before { background: $teal; box-shadow: 0 0 0 3px rgba($teal, 0.18); } }
   &.is-maintained { color: $amber; &::before { background: $amber; } }
 }
 
 .badge-meta.is-cran {
-  background: $green-dark;
-  border-color: $green-dark;
+  background: $teal;
+  border-color: $teal;
   color: #fff;
 }
 
@@ -681,8 +691,8 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
     border: 1px solid $rule;
 
     &.is-primary {
-      background: $mint;
-      border-color: darken($mint, 6%);
+      background: $teal-tint;
+      border-color: darken($teal-tint, 6%);
     }
   }
 
@@ -694,7 +704,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
     color: $ink;
   }
 
-  .is-primary dd { font-size: 1.3rem; color: $green-dark; }
+  .is-primary dd { font-size: 1.3rem; color: $teal; }
 
   dt {
     font-size: 0.68rem;
@@ -722,7 +732,7 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
     top: -1px;
     bottom: -1px;
     border-radius: 999px;
-    background: linear-gradient(90deg, $sage, $green-dark);
+    background: linear-gradient(90deg, $teal-light, $teal);
   }
 
   .lifespan-dates {
@@ -772,9 +782,9 @@ h3 { font-size: 1.2rem; margin-top: 1.5rem; }
   white-space: nowrap;
 
   &.is-lang {
-    background: $mint;
-    border-color: darken($mint, 8%);
-    color: $green-deep;
+    background: $teal-tint;
+    border-color: darken($teal-tint, 8%);
+    color: $teal-deep;
     font-weight: 500;
   }
 
@@ -837,15 +847,15 @@ div.callout {
   border: 1px solid $rule;
   border-left-width: 5px;
   border-radius: $border-radius-lg;
-  background-color: $mint;
+  background-color: $teal-tint;
 
   .callout-header { background-color: transparent !important; }
 
   .callout-title,
   .callout-title-container {
-    font-family: "Poppins", sans-serif;
+    font-family: $headings-font-family;
     font-weight: 600;
-    color: $green-deep;
+    color: $teal-deep;
     padding-bottom: 0.25rem;
   }
 
@@ -859,31 +869,31 @@ div.callout {
 // ─────────────────────────────────────────────────────────────
 
 .btn {
-  font-family: "Poppins", sans-serif;
+  font-family: $headings-font-family;
   font-weight: 600;
   padding: 0.55rem 1.4rem;
 }
 
 .btn-primary {
-  background-color: $green-dark;
-  border-color: $green-dark;
+  background-color: $teal;
+  border-color: $teal;
 
   &:hover, &:focus {
-    background-color: $green-deep;
-    border-color: $green-deep;
+    background-color: $teal-deep;
+    border-color: $teal-deep;
   }
 }
 
 .btn-pill {
   border-radius: 999px;
-  background-color: $green-dark;
-  border-color: $green-dark;
+  background-color: $teal;
+  border-color: $teal;
   color: #fff;
   padding-inline: 1.75rem;
 
   &:hover, &:focus {
-    background-color: $green-deep;
-    border-color: $green-deep;
+    background-color: $teal-deep;
+    border-color: $teal-deep;
     color: #fff;
   }
 }
@@ -898,9 +908,9 @@ div.callout {
   position: relative;
   margin: 0 0 2.5rem 0;
   padding: 1.75rem 1.9rem 1.8rem;
-  border: 1px solid darken($mint, 8%);
+  border: 1px solid darken($teal-tint, 8%);
   border-radius: $border-radius-lg;
-  background: $mint;
+  background: $teal-tint;
 
   p { max-width: 62ch; margin-bottom: 1.25rem; }
 
@@ -908,7 +918,7 @@ div.callout {
 }
 
 .cta-heading {
-  font-family: "Poppins", sans-serif;
+  font-family: $headings-font-family;
   font-size: clamp(1.2rem, 2.4vw, 1.45rem);
   font-weight: 600;
   line-height: 1.3;
@@ -928,15 +938,15 @@ div.callout {
 }
 
 .cta-button {
-  box-shadow: 0 3px 10px rgba($green-dark, 0.18);
+  box-shadow: 0 3px 10px rgba($teal, 0.18);
   transition: background-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
 
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba($green-dark, 0.22);
+    box-shadow: 0 6px 16px rgba($teal, 0.22);
   }
 
-  &:focus-visible { box-shadow: 0 0 0 3px rgba($green-dark, 0.35); }
+  &:focus-visible { box-shadow: 0 0 0 3px rgba($teal, 0.35); }
 
   &::after { content: " \2192"; }
 }
@@ -958,7 +968,7 @@ div.callout {
   border: 1px solid $rule;
   border-radius: $border-radius-lg;
   background: $surface;
-  font-family: "Poppins", sans-serif;
+  font-family: $headings-font-family;
   font-weight: 600;
 
   p { margin: 0; }
@@ -993,8 +1003,8 @@ div.callout {
 
   &:hover {
     transform: translateY(-3px);
-    border-color: $sage;
-    box-shadow: 0 8px 22px rgba($green-dark, 0.13);
+    border-color: $teal-light;
+    box-shadow: 0 8px 22px rgba($teal, 0.13);
   }
 
   // Emi's portrait is wrapped in a link; the others are bare <img>.
@@ -1011,11 +1021,11 @@ div.callout {
   margin: 0;
   border: 0;
   border-radius: 0;
-  background: $mint;
+  background: $teal-tint;
 }
 
 .team-name {
-  font-family: "Poppins", sans-serif;
+  font-family: $headings-font-family;
   font-weight: 600;
   font-size: 1rem;
   line-height: 1.3;
@@ -1046,13 +1056,14 @@ div.callout {
 main table {
   font-size: 0.92rem;
 
-  // Solid teal header, as in the symposium's "Schedule at a Glance".
+  // Solid teal header with white bold text, as in the guidelines'
+  // table template.
   thead th {
-    background: $green-dark;
-    font-family: "Poppins", sans-serif;
-    font-weight: 600;
+    background: $teal;
+    font-family: $headings-font-family;
+    font-weight: 700;
     color: #fff;
-    border-bottom: 3px solid $green-deep;
+    border-bottom: none;
   }
 
   td { vertical-align: top; }
@@ -1062,10 +1073,67 @@ main table {
 // Footer
 // ─────────────────────────────────────────────────────────────
 
+// White ground (the partner logos are full colour and need it), with the
+// teal band the AAGI guideline templates close on.
 .nav-footer {
   font-size: 0.9rem;
-
   border-top: 1px solid $rule;
+  border-bottom: 10px solid $teal;
+  padding-block: 2rem 1.5rem;
 
-  a { color: $green-dark; }
+  a { color: $teal; }
+
+  // Only the centre cell is used. The side cells hold whitespace, so
+  // :empty misses them, and on phones they wrap into blank rows.
+  .nav-footer-left,
+  .nav-footer-right { display: none; }
+  // Quarto adds margin-top: 3em under 768px for its multi-cell layout.
+  .nav-footer-center { flex: 1 1 100%; min-height: 0; margin: 0 !important; }
+}
+
+.partner-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 auto;
+}
+
+// Up to 1340px wide: the width at which the smallest partner logo in the
+// official block reaches the guidelines' 220px online minimum.
+.partner-block {
+  position: relative;
+  width: 100%;
+  max-width: 1340px;
+
+  > p { margin: 0; }   // Markdown wraps the image and links in a <p>
+  img { display: block; width: 100%; height: auto; }
+}
+
+.partner-link {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: $border-radius;
+
+  &:focus-visible {
+    outline: 2px solid $teal;
+    outline-offset: 2px;
+  }
+}
+
+.partner-ack {
+  max-width: 68ch;
+  margin: 0.4rem 0 0;
+  color: $ink;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.footer-meta {
+  max-width: 68ch;
+  margin: 0;
+  color: $muted;
+  font-size: 0.82rem;
+  line-height: 1.5;
 }

@@ -7,9 +7,9 @@ project:
 website:
   title: "AAGI Shared Code"
   navbar:
-    # White-wordmark AAGI logo (the same SVG the AAGI Symposium 2026 site
-    # uses) so it reads on the dark bar. The logo already says "AAGI", so
-    # the bar title drops it; the site title (tab, search) keeps the full name.
+    # The guidelines' "full colour reversed" AAGI logo, for dark backgrounds
+    # (same SVG the AAGI Symposium 2026 site uses). The logo already says
+    # "AAGI", so the bar title drops it; the site title keeps the full name.
     logo: assets/aagi-logo-white.svg
     logo-alt: "AAGI: Analytics for the Australian Grains Industry"
     title: "Shared Code"
@@ -24,6 +24,38 @@ website:
         text: Explore Database
       - href: database/field.qmd
         text: Dashboard
+
+  # Strategic partner acknowledgement, on every page.
+  # The logo block is the official 2026 file from
+  # github.com/AAGI-AUS/AAGI-Style-Guide-and-Logos, used unaltered. The
+  # Portrait version is used, not Landscape: its logos are about twice as
+  # large relative to the block, so at full width each partner logo comes
+  # close to the guidelines' 220px online minimum (Landscape would need a
+  # ~2,600px-wide block). Each <a> is a transparent hit area laid over one
+  # logo; the left/width percentages were measured from the official PNG.
+  # Partner links are those in the AAGI-AUS GitHub organisation README.
+  page-footer:
+    center: |
+      <div class="partner-footer">
+      <div class="partner-block">
+      <img src="/assets/AAGI_GRDC_Strategic_Partners_Block_2026_(Portrait).svg"
+      alt="Grains Research and Development Corporation (GRDC), Adelaide University, Curtin University and The University of Queensland">
+      <a class="partner-link" style="left:2.7%;width:17%" target="_blank" rel="noopener"
+      href="https://grdc.com.au/research/partnerships-and-initiatives/strategic-partnerships/aagi"
+      aria-label="GRDC: AAGI strategic partnership"></a>
+      <a class="partner-link" style="left:28.9%;width:18%" target="_blank" rel="noopener"
+      href="https://adelaide.edu.au/research/analytics-for-the-australian-grains-industry/"
+      aria-label="Adelaide University: AAGI"></a>
+      <a class="partner-link" style="left:54%;width:19.4%" target="_blank" rel="noopener"
+      href="https://www.ccdm.com.au/research/aagi/"
+      aria-label="Curtin University, Centre for Crop and Disease Management: AAGI"></a>
+      <a class="partner-link" style="left:80.5%;width:16.4%" target="_blank" rel="noopener"
+      href="https://agriculture-food-sustainability.uq.edu.au/research/research-centres-and-groups/analytics-australian-grains-industry/"
+      aria-label="The University of Queensland: AAGI"></a>
+      </div>
+      <p class="partner-ack">AAGI is an investment of the Grains Research and Development Corporation (GRDC), led by strategic partners Adelaide University, Curtin University and the University of Queensland. AAGI Shared Code is developed by AAGI researchers at the Australian National University (ANU) and across the AAGI network.</p>
+      <p class="footer-meta">Questions or feedback? Email <a href="mailto:aagi@uq.edu.au">aagi@uq.edu.au</a> or open a <a href="https://github.com/AAGI-AUS/AAGIverse-shared-code/issues" target="_blank" rel="noopener">GitHub issue</a>.<br>Site code is GPL-3. The AAGI, GRDC and partner logos are not covered by that licence and may not be reused without permission.</p>
+      </div>
 
 format:
   html:
